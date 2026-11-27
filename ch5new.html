@@ -1,0 +1,1692 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, user-scalable=yes">
+    <title>  </title>
+    <!-- KaTeX CSS + JS -->
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/katex@0.16.8/dist/katex.min.css">
+    <script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.8/dist/katex.min.js"></script>
+    <script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.8/dist/contrib/auto-render.min.js" onload="renderMathInElement(document.body, {delimiters: [{left: '$$', right: '$$', display: true},{left: '$', right: '$', display: false},{left: '\\(', right: '\\)', display: false},{left: '\\[', right: '\\]', display: true}], throwOnError: false});"></script>
+<style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            background: #0a1f1a;
+            font-family: 'Segoe UI', 'Roboto', 'Helvetica Neue', sans-serif;
+            padding: 30px 20px;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+        }
+
+        .slide {
+            position: relative;
+            max-width: 1100px;
+            width: 100%;
+            background: linear-gradient(145deg, #0e2a22 0%, #0a231c 100%);
+            border-radius: 28px;
+            box-shadow: 0 20px 35px -12px rgba(0,0,0,0.5);
+            padding: 32px 38px 50px 38px;
+            margin-bottom: 40px;
+            border: 1px solid #2a5a4a;
+            color: #ffffff;
+            overflow: hidden;
+            isolation: isolate;
+        }
+
+        .slide:last-child {
+            margin-bottom: 0;
+        }
+
+        .slide::before {
+            content: "QELEME EXAMS";
+            position: absolute;
+            top: 50%;
+            left: 50%;
+            transform: translate(-50%, -50%) rotate(-25deg);
+            font-family: 'Segoe UI', 'Georgia', serif;
+            font-size: 2.8rem;
+            font-weight: 800;
+            color: rgba(91, 192, 168, 0.12);
+            pointer-events: none;
+            z-index: 10000;
+            white-space: nowrap;
+            letter-spacing: 8px;
+            text-transform: uppercase;
+            text-shadow: none;
+            width: 100%;
+            text-align: center;
+            margin: 0;
+            padding: 0;
+        }
+
+        .slide > * {
+            position: relative;
+            z-index: 1;
+        }
+
+        .slide * {
+            z-index: auto !important;
+        }
+
+        .slide :not(.slide::before) {
+            z-index: auto;
+        }
+
+        .slide > * {
+            position: relative;
+            z-index: 1;
+        }
+
+        .slide .col, .slide .math-block, .slide .callout, .slide .image-figure, .slide .two-columns {
+            position: relative;
+            z-index: 1;
+        }
+
+        .slide-footer {
+            position: absolute;
+            bottom: 12px;
+            left: 0;
+            right: 0;
+            text-align: center;
+            font-size: 0.6rem;
+            color: rgba(155, 199, 187, 0.55);
+            font-family: monospace;
+            pointer-events: none;
+            z-index: 1;
+        }
+
+        .slide-title {
+            font-size: 2.2rem;
+            font-weight: 700;
+            color: #f5d742;
+            margin-bottom: 10px;
+            border-left: 5px solid #5bc0a8;
+            padding-left: 20px;
+        }
+
+        .subhead {
+            font-size: 1.2rem;
+            font-weight: 400;
+            color: #f5d742;
+            margin-bottom: 22px;
+            padding-left: 26px;
+            border-bottom: 1px solid #2a5a4a;
+            padding-bottom: 10px;
+        }
+
+        h2 {
+            font-size: 1.6rem;
+            font-weight: 600;
+            color: #f5d742;
+            margin: 18px 0 12px 0;
+            border-left: 3px solid #5bc0a8;
+            padding-left: 14px;
+        }
+
+        h3 {
+            font-size: 1.3rem;
+            font-weight: 600;
+            color: #f5e29e;
+            margin: 10px 0 6px 0;
+        }
+
+        p, li, .bullet-list li, .compact-list li, .callout, .math-block, .image-caption, .col p, .col li, td, th {
+            color: #ffffff;
+            font-size: 1.05rem;
+            line-height: 1.5;
+        }
+
+        .math-block .katex, .math-block .katex * {
+            color: #ffffff;
+        }
+
+        .highlight {
+            background: #1a4036;
+            padding: 2px 10px;
+            border-radius: 20px;
+            font-family: monospace;
+            font-size: 0.9rem;
+            display: inline-block;
+            color: #ffffff;
+        }
+
+        .blue-highlight {
+            color: #6bc8ff !important;
+            font-weight: 600;
+        }
+
+        .red-highlight {
+            color: #ff8a7a !important;
+            font-weight: 600;
+        }
+
+        .orange-highlight {
+            color: #ffb347 !important;
+            font-weight: 600;
+        }
+
+        strong.blue-highlight, b.blue-highlight {
+            color: #6bc8ff !important;
+        }
+        strong.red-highlight, b.red-highlight {
+            color: #ff8a7a !important;
+        }
+
+        .bullet-list {
+            list-style: none;
+            margin: 8px 0 14px 0;
+            padding-left: 0;
+        }
+        .bullet-list li {
+            font-size: 1.05rem;
+            margin-bottom: 8px;
+            position: relative;
+            padding-left: 22px;
+        }
+        .bullet-list li::before {
+            content: "▹";
+            position: absolute;
+            left: 0;
+            color: #5bc0a8;
+            font-weight: 500;
+            font-size: 1rem;
+        }
+
+        .compact-list {
+            list-style: none;
+            margin: 6px 0 10px 0;
+            padding-left: 0;
+        }
+        .compact-list li {
+            font-size: 1rem;
+            margin-bottom: 5px;
+            position: relative;
+            padding-left: 20px;
+        }
+        .compact-list li::before {
+            content: "◦";
+            position: absolute;
+            left: 0;
+            color: #7acfb8;
+            font-size: 0.95rem;
+        }
+
+        .two-columns {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 22px;
+            margin: 14px 0;
+        }
+        .col {
+            background: #0f2c23;
+            border-radius: 20px;
+            padding: 16px 18px;
+            border: 1px solid #2a5a4a;
+        }
+        .col .bullet-list li::before {
+            color: #5bc0a8;
+        }
+
+        .math-block {
+            background: #0a241d;
+            padding: 14px 18px;
+            border-radius: 18px;
+            margin: 14px 0;
+            border-left: 5px solid #5bc0a8;
+            overflow-x: auto;
+            font-size: 1rem;
+        }
+        .math-block .katex {
+            font-size: 1.05em;
+        }
+
+        .callout {
+            background: #0e2a22;
+            border-left: 5px solid #5bc0a8;
+            border-radius: 18px;
+            padding: 12px 18px;
+            margin: 14px 0;
+            font-size: 1rem;
+        }
+
+        .image-figure {
+            margin: 16px 0;
+            text-align: center;
+        }
+        .image-figure img {
+            max-width: 75%;
+            height: auto;
+            max-height: 210px;
+            border-radius: 12px;
+            border: 1px solid #3a7a64;
+            background: #0a241d;
+            object-fit: contain;
+        }
+        .image-caption {
+            font-size: 0.75rem;
+            color: #9bc7bb;
+            margin-top: 5px;
+        }
+        .image-placeholder-note {
+            background: #0a241d;
+            border-radius: 12px;
+            padding: 10px 16px;
+            text-align: center;
+            margin: 12px 0;
+            border: 1px dashed #5bc0a8;
+            color: #9bc7bb;
+            font-size: 0.8rem;
+            display: inline-block;
+        }
+
+        table {
+            width: 100%;
+            border-collapse: collapse;
+            background: #0f2c23;
+            border-radius: 14px;
+            font-size: 0.95rem;
+            margin: 16px 0;
+        }
+        th, td {
+            border: 1px solid #2a5a4a;
+            padding: 8px 10px;
+            text-align: center;
+            color: #ffffff;
+        }
+        th {
+            background: #1a4036;
+            color: #f5d742;
+        }
+
+        .inline-arrow {
+            font-weight: 500;
+            color: #8bcbae;
+            margin: 0 2px;
+        }
+
+        @media (max-width: 750px) {
+            .slide { padding: 24px 22px 50px 22px; }
+            .two-columns { grid-template-columns: 1fr; gap: 16px; }
+            .slide-title { font-size: 1.9rem; }
+            .image-figure img { max-width: 85%; max-height: 180px; }
+            .slide::before { font-size: 2rem; letter-spacing: 4px; opacity: 0.6; }
+            .slide-footer { font-size: 0.55rem; bottom: 8px; }
+            p, li, .bullet-list li { font-size: 1rem; }
+        }
+
+        /* PRINT STYLES - each slide stays on ONE page (no cutting) */
+       /* PRINT STYLES - each slide stays on ONE page (no cutting) */
+@media print {
+    @page {
+        margin: 0;
+        size: auto;
+    }
+    
+    html, body {
+        background: #0a231c;
+        margin: 0;
+        padding: 0;
+    }
+    
+    body {
+        background: #0a231c;
+        padding: 0;
+    }
+    
+    .slide {
+        position: relative;
+        background: linear-gradient(145deg, #0e2a22 0%, #0a231c 100%);
+        border: none;  /* ← REMOVED BORDER FOR PRINT */
+        box-shadow: none;
+        margin: 0;
+        margin-bottom: 0;
+        padding: 0.35in 0.4in 0.55in 0.4in;
+        border-radius: 0;
+        page-break-after: always;
+        page-break-inside: avoid;
+        break-inside: avoid;
+        overflow: visible;
+        isolation: isolate;
+    }
+    
+    .slide:last-child {
+        page-break-after: auto;
+    }
+    
+   .slide::before {
+        content: "QELEME EXAMS";
+        position: absolute;
+        top: 50%;
+        left: 50%;
+        transform: translate(-50%, -50%) rotate(-25deg);
+        font-size: 3rem;
+        font-weight: 800;
+        color: rgba(91, 192, 168, 0.08);  /* ← Changed from 0.25 to 0.08 (much lighter) */
+        white-space: nowrap;
+        letter-spacing: 6px;
+        z-index: 10000;
+        -webkit-print-color-adjust: exact;
+        print-color-adjust: exact;
+    }
+    
+    .slide-footer {
+        position: absolute;
+        bottom: 12px;
+        left: 0;
+        right: 0;
+        font-size: 0.55rem;
+        color: rgba(155, 199, 187, 0.6);
+        text-align: center;
+        -webkit-print-color-adjust: exact;
+        print-color-adjust: exact;
+        z-index: 1;
+    }
+    
+    * {
+        -webkit-print-color-adjust: exact;
+        print-color-adjust: exact;
+        color-adjust: exact;
+    }
+    
+    .image-figure img {
+        max-height: 180px;
+        max-width: 65%;
+    }
+    
+    .slide > * {
+        z-index: 1;
+        position: relative;
+    }
+
+    /* Prevent headings from being left alone at the bottom of a page */
+    h1, h2, h3, h4, .slide-title, .subhead {
+        page-break-after: avoid;
+        page-break-inside: avoid;
+        break-after: avoid;
+    }
+
+    /* Keep headings with at least 3 lines of following content */
+    h2, h3, .slide-title {
+        orphans: 3;
+        widows: 3;
+    }
+
+    /* Prevent callouts, tables, and columns from breaking */
+    .callout, .math-block, table, .two-columns, .col {
+        page-break-inside: avoid;
+        break-inside: avoid;
+    }
+
+    /* Ensure list items stay together when possible */
+    li {
+        page-break-inside: avoid;
+        break-inside: avoid;
+    }
+
+    /* For long lists, allow breaks but keep minimum 3 items together */
+    ul, .bullet-list, .compact-list {
+        orphans: 3;
+        widows: 3;
+    }
+}
+
+        .katex { color: #ffffff; }
+        .katex .mord, .katex .mbin, .katex .mrel { color: #f0f9f5; }
+    </style>
+</head>
+<body>
+
+
+  <!-- Cover Page -->
+
+<div class="slide" style="display: flex; flex-direction: column; justify-content: center; align-items: center; text-align: center; background: linear-gradient(135deg, #0a2a1f 0%, #071a12 100%); padding: 60px 40px;">
+    <div class="slide-footer" style="position: absolute; bottom: 20px; left: 0; right: 0;">© All Rights Reserved | Qeleme Exams App</div>
+    
+    <!-- Logo Image -->
+    <div style="width: 120px; height: 120px; margin-bottom: 30px;">
+        <img src="Qeleme_Exams.png" alt="Qeleme Exams Logo" style="width: 100%; height: 100%; object-fit: contain; border-radius: 50%; box-shadow: 0 20px 35px -8px rgba(0,0,0,0.4), 0 0 0 4px rgba(91,192,168,0.2);">
+    </div>
+    
+    <!-- App Name -->
+    <div style="margin-bottom: 20px;">
+        <span style="font-size: 1.2rem; font-weight: 500; color: #5bc0a8; letter-spacing: 4px; text-transform: uppercase;">Qeleme Exams</span>
+    </div>
+    
+    <!-- Main Title -->
+    <h1 style="font-size: 3.2rem; font-weight: 800; color: #f5d742; margin: 15px 0 10px 0; text-shadow: 0 2px 10px rgba(0,0,0,0.3); letter-spacing: -0.5px;">
+        General Physics
+    </h1>
+    
+    <div style="width: 80px; height: 3px; background: #5bc0a8; margin: 20px auto;"></div>
+    
+    <h2 style="font-size: 2rem; font-weight: 600; color: #ffffff; margin: 10px 0 25px 0; border-left: none; padding-left: 0;">
+        Chapter 5
+    </h2>
+    
+    <div style="background: rgba(91,192,168,0.15); padding: 12px 28px; border-radius: 50px; margin-bottom: 40px; border: 1px solid rgba(91,192,168,0.3);">
+        <span style="font-size: 1rem; color: #9bc7bb; letter-spacing: 1px;">OSCILLATIONS, WAVES AND OPTICS 
+
+</span>
+    </div>
+    
+    <!-- Prepared by line 	 -->
+ <div style="margin-bottom: 25px;">
+        <span style="font-size: 0.85rem; color: #9bc7bb;">Instructor: <strong style="color: #f5d742;">Mr. Dagim</strong></span>
+    </div> 
+    <div style="margin-top: 40px; padding-top: 30px; border-top: 1px solid rgba(91,192,168,0.3); width: 80%;">
+        <p style="font-size: 0.85rem; color: #9bc7bb; margin: 5px 0;">
+            <strong style="color: #f5d742;">Prepared by Qeleme Exams - Learn. Practice. Win</strong>
+        </p>
+        <p style="font-size: 0.75rem; color: #6a9e8e; margin-top: 10px;">
+             Interactive Learning Resource 
+        </p>
+    </div>
+    
+    <!-- Decorative dots -->
+    <div style="position: absolute; bottom: 80px; left: 20px; opacity: 0.3;">
+        <div style="width: 6px; height: 6px; background: #5bc0a8; border-radius: 50%; margin: 4px 0;"></div>
+        <div style="width: 6px; height: 6px; background: #5bc0a8; border-radius: 50%; margin: 4px 0;"></div>
+        <div style="width: 6px; height: 6px; background: #5bc0a8; border-radius: 50%; margin: 4px 0;"></div>
+    </div>
+    <div style="position: absolute; top: 80px; right: 20px; opacity: 0.3;">
+        <div style="width: 6px; height: 6px; background: #5bc0a8; border-radius: 50%; margin: 4px 0;"></div>
+        <div style="width: 6px; height: 6px; background: #5bc0a8; border-radius: 50%; margin: 4px 0;"></div>
+        <div style="width: 6px; height: 6px; background: #5bc0a8; border-radius: 50%; margin: 4px 0;"></div>
+    </div>
+</div>
+
+
+
+
+
+
+
+
+
+<div class="slide">
+    <div class="slide-footer">© All Rights Reserved | Qeleme Exams App</div>
+    
+    <div class="slide-title">Contents</div>
+    <div class="two-columns">
+        <div class="col">
+            <h3 style="color: #f5d742;">🔹 Oscillations and SHM</h3>
+            <ul class="compact-list">
+                <li>Periodic & Spring-Mass Motion</li>
+                <li>Hooke's Law & Restoring Force</li>
+                <li>Acceleration in SHM</li>
+                <li>Graphs, Period, and Frequency</li>
+                <li>Motion Equations & Max Values</li>
+            </ul>
+            
+            <h3 style="color: #f5d742; margin-top: 15px;">🔹 Energy and Pendulums</h3>
+            <ul class="compact-list">
+                <li>Energy of SHM Oscillator</li>
+                <li>Velocity vs. Position</li>
+                <li>Simple Pendulum</li>
+            </ul>
+        </div>
+        
+        <div class="col">
+            <h3 style="color: #f5d742;">🔹 Waves</h3>
+            <ul class="compact-list">
+                <li>Types of Waves</li>
+                <li>Wave Properties & Speed</li>
+                <li>Superposition & Interference</li>
+                <li>Reflection, Refraction, Diffraction</li>
+                <li>Resonance & Doppler Effect</li>
+            </ul>
+            
+            <h3 style="color: #f5d742; margin-top: 15px;">🔹 Optics</h3>
+            <ul class="compact-list">
+                <li>Image Formation & Types</li>
+                <li>Flat Mirrors</li>
+                <li>Thin Lenses (Converging/Diverging)</li>
+                <li>Lens Equations & Sign Conventions</li>
+                <li>Ray Diagrams</li>
+            </ul>
+        </div>
+    </div>
+</div>
+
+
+
+
+<div class="slide">
+    <div class="slide-footer">© All Rights Reserved | Qeleme Exams App</div>
+    
+    <div class="slide-title">Oscillations and Mechanical Waves</div>
+    <div class="subhead">Periodic Motion, Spring-Mass Systems, and Hooke's Law</div>
+
+    <h2>Oscillations and Mechanical Waves</h2>
+    <ul class="bullet-list">
+        <li><span class="blue-highlight">Periodic motion</span> → the repeating motion of an object in which it continues to return to a given position after a <span class="orange-highlight">fixed time interval</span></li>
+        <li>The repetitive movements are called <span class="blue-highlight">oscillations</span></li>
+        <li>A special case of periodic motion called <span class="red-highlight">simple harmonic motion</span> will be the focus</li>
+        <li><span class="blue-highlight">Simple harmonic motion</span> also forms the basis for understanding <span class="orange-highlight">mechanical waves</span></li>
+        <li>Oscillations and waves also explain many other phenomena quantity:
+            <ul class="compact-list" style="margin-top: 8px;">
+                <li><span class="blue-highlight">Oscillations</span> of bridges and skyscrapers</li>
+                <li><span class="blue-highlight">Radio</span> and <span class="blue-highlight">television</span></li>
+                <li>Understanding <span class="blue-highlight">atomic theory</span></li>
+            </ul>
+        </li>
+    </ul>
+
+    <h2>Periodic Motion</h2>
+    <ul class="bullet-list">
+        <li><span class="blue-highlight">Periodic motion</span> → motion of an object that regularly returns to a given position after a <span class="orange-highlight">fixed time interval</span></li>
+        <li>A <span class="red-highlight">special kind</span> of periodic motion occurs in <span class="blue-highlight">mechanical systems</span> when the force acting on the object is <span class="orange-highlight">proportional</span> to the position of the object relative to some <span class="blue-highlight">equilibrium</span> position</li>
+        <li>If the force is always directed toward the equilibrium position → the motion is called <span class="red-highlight">simple harmonic motion</span></li>
+    </ul>
+
+    <h2>Motion of a Spring-Mass System</h2>
+    <ul class="bullet-list">
+        <li>A block of mass $m$ is attached to a spring → the block is free to move on a <span class="blue-highlight">frictionless horizontal surface</span></li>
+        <li>When the spring is neither stretched nor compressed → the block is at the <span class="orange-highlight">equilibrium position</span> ($x = 0$)</li>
+        <li>Such a system will <span class="blue-highlight">oscillate back and forth</span> if disturbed from its equilibrium position</li>
+    </ul>
+
+    <div class="image-figure">
+        <img src="spring_mass_system.png" alt=" " onerror="this.style.display='none'; this.nextElementSibling.style.display='inline-block';">
+    </div>
+
+    <ul class="bullet-list">
+        <li>When the block is displaced to the <span class="red-highlight">right</span> of equilibrium → the force exerted by the spring acts to the <span class="blue-highlight">left</span></li>
+        <li>When the block is at its <span class="orange-highlight">equilibrium position</span> → the force exerted by the spring is <span class="blue-highlight">zero</span></li>
+        <li>When the block is displaced to the <span class="red-highlight">left</span> of equilibrium → the force exerted by the spring acts to the <span class="blue-highlight">right</span></li>
+    </ul>
+
+    <h2>Hooke's Law</h2>
+    <div class="math-block">
+        <strong>Hooke's Law states:</strong> $F_s = -kx$
+    </div>
+
+    <ul class="bullet-list">
+        <li>$F_s$ → <span class="blue-highlight">restoring force</span>
+            <ul class="compact-list" style="margin-top: 8px;">
+                <li>It is always directed toward the <span class="orange-highlight">equilibrium position</span></li>
+                <li>Therefore, it is always opposite the <span class="red-highlight">displacement</span> from equilibrium</li>
+            </ul>
+        </li>
+        <li>$k$ → <span class="blue-highlight">force (spring) constant</span></li>
+        <li>$x$ → <span class="orange-highlight">displacement</span></li>
+    </ul>
+
+    <h2>Restoring Force and the Spring Mass System</h2>
+
+    <div class="image-figure">
+        <img src="restoring_force_cases.png" alt=" " onerror="this.style.display='none'; this.nextElementSibling.style.display='inline-block';">
+    </div>
+
+    <ul class="bullet-list">
+        <li>In case a: the block is displaced to the <span class="red-highlight">right</span> of $x = 0$
+            <ul class="compact-list" style="margin-top: 8px;">
+                <li>The position is <span class="blue-highlight">positive</span> and the restoring force is directed to the <span class="orange-highlight">left</span></li>
+            </ul>
+        </li>
+        <li>In case b: the block is at the <span class="blue-highlight">equilibrium position</span> ($x = 0$)
+            <ul class="compact-list" style="margin-top: 8px;">
+                <li>The spring is <span class="orange-highlight">neither stretched nor compressed</span> and the force is <span class="red-highlight">0</span></li>
+            </ul>
+        </li>
+        <li>In case c: the block is displaced to the <span class="red-highlight">left</span> of $x = 0$
+            <ul class="compact-list" style="margin-top: 8px;">
+                <li>The position is <span class="blue-highlight">negative</span></li>
+                <li>The restoring force is directed to the <span class="orange-highlight">right</span></li>
+            </ul>
+        </li>
+    </ul>
+</div>
+
+
+
+
+
+
+
+<div class="slide">
+    <div class="slide-footer">© All Rights Reserved | Qeleme Exams App</div>
+    
+    <div class="slide-title">Acceleration and Motion in Simple Harmonic Motion</div>
+
+    <h2>Acceleration</h2>
+    <ul class="bullet-list">
+        <li>When the block is displaced from the equilibrium point and released → it is a particle under a net force and therefore has an <span class="blue-highlight">acceleration</span></li>
+        <li>The force described by Hooke's Law is the net force in Newton's Second Law</li>
+    </ul>
+
+    <div class="math-block">
+        \[
+-kx = ma_x
+\]
+        \[
+a_x = -\frac{k}{m}x
+\]
+    </div>
+
+    <ul class="bullet-list">
+        <li>The <span class="orange-highlight">acceleration</span> is proportional to the <span class="blue-highlight">displacement</span> of the block</li>
+        <li>The direction of the acceleration is <span class="red-highlight">opposite</span> the direction of the displacement from equilibrium</li>
+        <li>An object moves with <span class="blue-highlight">simple harmonic motion</span> whenever its acceleration is proportional to its position and is oppositely directed to the displacement from equilibrium</li>
+    </ul>
+
+    <h2>Characteristics of the Acceleration</h2>
+    <ul class="bullet-list">
+        <li>The acceleration is <span class="red-highlight">not constant</span></li>
+        <li>Therefore → the <span class="orange-highlight">kinematic equations cannot be applied</span></li>
+        <li>If the block is released from some position \(x = A\) → then the <span class="blue-highlight">initial acceleration</span> is \(-kA/m\)</li>
+        <li>When the block passes through the <span class="blue-highlight">equilibrium position</span> → \(a = 0\)</li>
+        <li>The block continues to \(x = -A\) → where its acceleration is \(+kA/m\)</li>
+    </ul>
+
+    <h2>Motion of the Block</h2>
+    <ul class="bullet-list">
+        <li>The block continues to <span class="blue-highlight">oscillate</span> between \(-A\) and \(+A\)</li>
+        <li>These are <span class="orange-highlight">turning points</span> of the motion → the force is <span class="blue-highlight">conservative</span></li>
+        <li>In the <span class="red-highlight">absence of friction</span> → the motion will continue forever</li>
+        <li>Real systems are generally subject to friction → so they do not actually oscillate forever</li>
+    </ul>
+
+    <h2>Analysis Model: A Particle in Simple Harmonic Motion</h2>
+    <ul class="bullet-list">
+        <li>Model the block as a <span class="blue-highlight">particle</span></li>
+        <li>The representation will be <span class="orange-highlight">particle in simple harmonic motion model</span></li>
+        <li>Choose \(x\) as the axis along which the oscillation occurs</li>
+    </ul>
+
+    <div class="math-block">
+        <strong>Acceleration</strong><br>
+        \[
+a = \frac{d^2x}{dt^2} = -\frac{k}{m}x
+\]
+        We let \(\omega^2 = \frac{k}{m}\)<br><br>
+        Then \[
+a = -\omega^2 x
+\]
+    </div>
+</div>
+
+
+
+
+
+
+
+
+
+
+<div class="slide">
+    <div class="slide-footer">© All Rights Reserved | Qeleme Exams App</div>
+    
+    <div class="slide-title">Simple Harmonic Motion</div>
+    <div class="subhead">Graphical Representation, Definitions, and Equations</div>
+
+    <h2>Graphical Representation</h2>
+    <ul class="bullet-list">
+        <li>A solution is \(x(t) = A \cos(\omega t + \phi)\)</li>
+        <li>\(A\), \(\omega\), \(\phi\) are all constants</li>
+        <li>A cosine curve can be used to give physical significance to these constants</li>
+    </ul>
+
+    <div class="image-figure">
+        <img src="shm_graph.png" alt=" " onerror="this.style.display='none'; this.nextElementSibling.style.display='inline-block';">
+    </div>
+
+    <h2>Definitions</h2>
+    <ul class="bullet-list">
+        <li><span class="blue-highlight">\(A\)</span> is the <span class="orange-highlight">amplitude</span> of the motion
+            <ul class="compact-list" style="margin-top: 8px;">
+                <li>This is the maximum position of the particle in either the positive or negative \(x\) direction</li>
+            </ul>
+        </li>
+        <li><span class="blue-highlight">\(\omega\)</span> is called the <span class="orange-highlight">angular frequency</span>
+            <ul class="compact-list" style="margin-top: 8px;">
+                <li>Units are rad/s</li>
+            </ul>
+        </li>
+    </ul>
+
+    <div class="math-block">
+        \[
+\omega = \sqrt{\frac{k}{m}}
+\]
+    </div>
+
+    <ul class="bullet-list">
+        <li><span class="blue-highlight">\(\phi\)</span> is the <span class="orange-highlight">phase constant</span> or the initial phase angle</li>
+        <li>\(A\) and \(\phi\) are determined uniquely by the position and velocity of the particle at \(t = 0\)</li>
+        <li>If the particle is at \(x = A\) at \(t = 0\), then \(\phi = 0\)</li>
+        <li>The <span class="orange-highlight">phase</span> of the motion is the quantity \((\omega t + \phi)\)</li>
+        <li>\(x(t)\) is periodic and its value is the same each time \(\omega t\) increases by \(2\pi\) radians</li>
+    </ul>
+
+    <h2>Period and Frequency</h2>
+    <ul class="bullet-list">
+        <li>The <span class="blue-highlight">period</span>, \(T\), of the motion is the time interval required for the particle to go through one full cycle of its motion</li>
+        <li>The values of \(x\) and \(v\) for the particle at time \(t\) equal the values of \(x\) and \(v\) at \(t + T\)</li>
+    </ul>
+
+    <div class="math-block">
+        \[
+T = \frac{2\pi}{\omega}
+\]
+    </div>
+
+    <ul class="bullet-list">
+        <li>The inverse of the period is called the <span class="blue-highlight">frequency</span></li>
+        <li>The frequency represents the <span class="orange-highlight">number of oscillations</span> that the particle undergoes per unit time interval</li>
+    </ul>
+
+    <div class="math-block">
+        \[
+f = \frac{1}{T} = \frac{\omega}{2\pi}
+\]
+        <br>
+        <span class="blue-highlight">Units:</span> cycles per second → hertz (Hz)
+    </div>
+
+    <h2>Motion Equations for Simple Harmonic Motion</h2>
+
+    <div class="math-block">
+        \[
+x(t) = A \cos(\omega t + \phi)
+\]
+        \[
+v = \frac{dx}{dt} = -\omega A \sin(\omega t + \phi)
+\]
+        \[
+a = \frac{d^2x}{dt^2} = -\omega^2 A \cos(\omega t + \phi)
+\]
+    </div>
+
+    <ul class="bullet-list">
+        <li>Simple harmonic motion is <span class="blue-highlight">one-dimensional</span> → directions can be denoted by + or -</li>
+        <li>Remember, simple harmonic motion is <span class="red-highlight">not uniformly accelerated motion</span></li>
+    </ul>
+
+    <h2>Maximum Values of \(v\) and \(a\)</h2>
+    <ul class="bullet-list">
+        <li>Because the sine and cosine functions oscillate between \(\pm 1\), we can easily find the <span class="orange-highlight">maximum values</span> of velocity and acceleration for an object in SHM</li>
+    </ul>
+
+    <div class="math-block">
+        \[
+v_{\text{max}} = \omega A = \sqrt{\frac{k}{m}} A
+\]
+        \[
+a_{\text{max}} = \omega^2 A = \frac{k}{m} A
+\]
+    </div>
+
+    <h2>Graphs of SHM</h2>
+	  <div class="image-figure">
+        <img src="shm_kinematics_graphs.png" alt=" " onerror="this.style.display='none'; this.nextElementSibling.style.display='inline-block';">
+    </div>
+    <ul class="bullet-list">
+        <li>The graphs show:
+            <ul class="compact-list" style="margin-top: 8px;">
+                <li>(a) displacement as a function of time</li>
+                <li>(b) velocity as a function of time</li>
+                <li>(c) acceleration as a function of time</li>
+            </ul>
+        </li>
+        <li>The <span class="blue-highlight">velocity</span> is \(90^\circ\) out of phase with the displacement</li>
+        <li>The <span class="orange-highlight">acceleration</span> is \(180^\circ\) out of phase with the displacement</li>
+    </ul>
+
+  
+</div>
+
+
+
+
+
+
+
+<div class="slide">
+    <div class="slide-footer">© All Rights Reserved | Qeleme Exams App</div>
+    
+    <div class="slide-title">Energy of the SHM Oscillator</div>
+
+    <ul class="bullet-list">
+        <li>Mechanical energy is associated with a system in which a particle undergoes <span class="blue-highlight">simple harmonic motion</span></li>
+        <li>For example → assume a spring-mass system is moving on a frictionless surface</li>
+        <li>Because the surface is frictionless → the system is <span class="orange-highlight">isolated</span></li>
+        <li>This tells us the <span class="red-highlight">total energy is constant</span></li>
+        <li>The <span class="blue-highlight">kinetic energy</span> can be found by:
+            \[
+K = \frac{1}{2}mv^2 = \frac{1}{2}m\omega^2 A^2 \sin^2(\omega t + \phi)
+\]
+        </li>
+        <li>Assume a massless spring → so the mass is the mass of the block</li>
+        <li>The <span class="orange-highlight">elastic potential energy</span> can be found by:
+            \[
+U = \frac{1}{2}kx^2 = \frac{1}{2}kA^2 \cos^2(\omega t + \phi)
+\]
+        </li>
+        <li>The <span class="red-highlight">total energy</span> is:
+            \[
+E = K + U = \frac{1}{2}kA^2
+\]
+        </li>
+    </ul>
+
+    <h2>Energy Continuity and Graphs</h2>
+	   <div class="image-figure">
+        <img src="energy_time_graph.png" alt=" " onerror="this.style.display='none'; this.nextElementSibling.style.display='inline-block';">
+    </div>
+    <ul class="bullet-list">
+        <li>The total mechanical energy is <span class="blue-highlight">constant</span> (\(\frac{1}{2}kA^2\))</li>
+        <li>At all times, the total energy is proportional to the <span class="orange-highlight">square of the amplitude</span></li>
+        <li>Energy is continuously being transferred between <span class="blue-highlight">potential energy</span> stored in the spring and the <span class="orange-highlight">kinetic energy</span> of the block</li>
+    </ul>
+
+ 
+
+    <ul class="bullet-list">
+        <li>Variations of \(K\) and \(U\) can also be observed with respect to <span class="blue-highlight">position</span></li>
+        <li>The energy is continually being transformed between potential energy stored in the spring and the kinetic energy of the block → total energy remains the same</li>
+    </ul>
+
+    <div class="image-figure">
+        <img src="energy_position_graph.png" alt=" " onerror="this.style.display='none'; this.nextElementSibling.style.display='inline-block';">
+    </div>
+
+    <div class="image-figure">
+        <img src="energy_summary_table.png" alt=" " onerror="this.style.display='none'; this.nextElementSibling.style.display='inline-block';">
+    </div>
+
+    <h2>Velocity at a Given Position</h2>
+    <ul class="bullet-list">
+        <li>Energy can be used to find the velocity:
+            \[
+E = K + U = \frac{1}{2}mv^2 + \frac{1}{2}kx^2 = \frac{1}{2}kA^2
+\]
+            \[
+v = \pm\sqrt{\frac{k}{m}(A^2 - x^2)}
+\]
+            \[
+v = \pm\omega\sqrt{A^2 - x^2}
+\]
+        </li>
+    </ul>
+</div>
+
+<div class="slide">
+    <div class="slide-footer">© All Rights Reserved | Qeleme Exams App</div>
+    
+    <div class="slide-title">Example: Simple Harmonic Motion</div>
+
+    <div class="callout">
+        <strong>Question:</strong> An object oscillates with simple harmonic motion along the \(x\) axis. Its position varies with time according to the equation \(x = (4.00 \text{ m}) \cos(\pi t + \frac{\pi}{4})\) where \(t\) is in seconds and the angles in the parentheses are in radians.
+    </div>
+
+    <h3>(A) Determine the amplitude, frequency, and period of the motion.</h3>
+    <div class="math-block">
+        <strong>Solution:</strong><br>
+        Comparing to \(x = A \cos(\omega t + \phi)\), we see that \(A = 4.00 \text{ m}\) and \(\omega = \pi \text{ rad/s}\).<br><br>
+        Therefore, \(f = \frac{\omega}{2\pi} = \frac{\pi}{2\pi} = 0.500 \text{ Hz}\)<br>
+        And \(T = \frac{1}{f} = 2.00 \text{ s}\).
+    </div>
+
+    <h3>(B) Calculate the velocity and acceleration of the object at any time \(t\).</h3>
+    <div class="math-block">
+        <strong>Solution:</strong><br>
+        Differentiating \(x\) to find \(v\), and \(v\) to find \(a\) we obtain:<br><br>
+        \[
+v = \frac{dx}{dt} = -(4.00 \text{ m}) \sin\left(\pi t + \frac{\pi}{4}\right) \frac{d}{dt}(\pi t) = -(4.00\pi \text{ m/s}) \sin\left(\pi t + \frac{\pi}{4}\right)
+\]
+        \[
+a = \frac{dv}{dt} = -(4.00\pi \text{ m/s}) \cos\left(\pi t + \frac{\pi}{4}\right) \frac{d}{dt}(\pi t) = -(4.00\pi^2 \text{ m/s}^2) \cos\left(\pi t + \frac{\pi}{4}\right)
+\]
+    </div>
+
+    <h3>(C) Using the results of part (B), determine the position, velocity, and acceleration of the object at \(t = 1.00 \text{ s}\).</h3>
+    <div class="math-block">
+        <strong>Solution:</strong><br>
+        Noting that the angles in the trigonometric functions are in radians, we obtain, at \(t = 1.00 \text{ s}\):<br><br>
+        \[
+x = (4.00 \text{ m}) \cos\left(\pi + \frac{\pi}{4}\right) = (4.00 \text{ m}) \cos\left(\frac{5\pi}{4}\right) = (4.00 \text{ m})(-0.707) = -2.83 \text{ m}
+\]
+        \[
+v = -(4.00\pi \text{ m/s}) \sin\left(\frac{5\pi}{4}\right) = -(4.00\pi \text{ m/s})(-0.707) = 8.89 \text{ m/s}
+\]
+        \[
+a = -(4.00\pi^2 \text{ m/s}^2) \cos\left(\frac{5\pi}{4}\right) = -(4.00\pi^2 \text{ m/s}^2)(-0.707) = 27.9 \text{ m/s}^2
+\]
+    </div>
+
+    <h3>(D) Determine the maximum speed and maximum acceleration of the object.</h3>
+    <div class="math-block">
+        <strong>Solution:</strong><br>
+        In the general expressions for \(v\) and \(a\) found in part (B), we use the fact that the maximum values of the sine and cosine functions are unity. Therefore, \(v\) varies between \(\pm 4.00\pi \text{ m/s}\), and \(a\) varies between \(\pm 4.00\pi^2 \text{ m/s}^2\). Thus:<br><br>
+        \[
+v_{\text{max}} = 4.00\pi \text{ m/s} = 12.6 \text{ m/s}
+\]
+        \[
+a_{\text{max}} = 4.00\pi^2 \text{ m/s}^2 = 39.5 \text{ m/s}^2
+\]
+        We obtain the same results using the relations \(v_{\text{max}} = \omega A\) and \(a_{\text{max}} = \omega^2 A\), where \(A = 4.00 \text{ m}\) and \(\omega = \pi \text{ rad/s}\).
+    </div>
+
+    <h3>(E) Find the displacement of the object between \(t = 0\) and \(t = 1.00 \text{ s}\).</h3>
+    <div class="math-block">
+        <strong>Solution:</strong><br>
+        The position at \(t = 0\) is<br>
+        \[
+x_i = (4.00 \text{ m}) \cos\left(0 + \frac{\pi}{4}\right) = (4.00 \text{ m})(0.707) = 2.83 \text{ m}
+\]
+        In part (C), we found that the position at \(t = 1.00 \text{ s}\) is \(-2.83 \text{ m}\); therefore, the displacement between \(t = 0\) and \(t = 1.00 \text{ s}\) is<br>
+        \[
+\Delta x = x_f - x_i = -2.83 \text{ m} - 2.83 \text{ m} = -5.66 \text{ m}
+\]
+        Because the object's velocity changes sign during the first second, the magnitude of \(\Delta x\) is not the same as the distance traveled in the first second. (By the time the first second is over, the object has been through the point \(x = -2.83 \text{ m}\) once, traveled to \(x = -4.00 \text{ m}\), and come back to \(x = -2.83 \text{ m}\).)
+    </div>
+
+
+    <h2>Importance of Simple Harmonic Oscillators</h2>
+    
+    <ul class="bullet-list">
+        <li>Simple harmonic oscillators are good models of a wide variety of <span class="blue-highlight">physical phenomena</span></li>
+        <li><span class="orange-highlight">Molecular example:</span>
+            <ul class="compact-list" style="margin-top: 8px;">
+                <li>If the atoms in the molecule do not move too far → the forces between them can be modeled as if there were <span class="blue-highlight">springs</span> between the atoms</li>
+                <li>The <span class="orange-highlight">potential energy</span> acts similar to that of the SHM oscillator</li>
+            </ul>
+        </li>
+    </ul>
+
+    <div class="image-figure">
+        <img src="shm_molecule.png" alt=" " onerror="this.style.display='none'; this.nextElementSibling.style.display='inline-block';">
+    </div>
+</div>
+
+<div class="slide">
+    <div class="slide-footer">© All Rights Reserved | Qeleme Exams App</div>
+    
+    <div class="slide-title">Simple Pendulum</div>
+    <div class="subhead">Periodic Motion Driven by Gravity</div>
+
+    <ul class="bullet-list">
+        <li>A simple pendulum exhibits <span class="blue-highlight">periodic motion</span></li>
+        <li>Consists of a particle-like bob of mass \(m\) suspended by a light string of length \(L\)</li>
+        <li>The motion occurs in the <span class="orange-highlight">vertical plane</span> and is driven by <span class="red-highlight">gravitational force</span></li>
+        <li>The motion is very close to that of the SHM oscillator if the angle is \(< 10^\circ\)</li>
+        <li>The forces acting on the bob are the tension and the weight:
+            <ul class="compact-list" style="margin-top: 8px;">
+                <li>\(\mathbf{T}\) → the force exerted on the bob by the string</li>
+                <li>\(m\mathbf{g}\) → the gravitational force. The tangential component of the gravitational force is a <span class="blue-highlight">restoring force</span></li>
+            </ul>
+        </li>
+    </ul>
+
+    <div class="image-figure">
+        <img src="pendulum_forces.png" alt=" " onerror="this.style.display='none'; this.nextElementSibling.style.display='inline-block';">
+    </div>
+
+    <div class="callout">
+        When \(\theta\) is small, a simple pendulum's motion can be modeled as simple harmonic motion about the equilibrium position \(\theta = 0\).
+    </div>
+
+    <ul class="bullet-list">
+        <li>In the tangential direction:
+            \[
+F_t = ma_t \rightarrow -mg \sin\theta = m \frac{d^2s}{dt^2}
+\]
+        </li>
+        <li>The length, \(L\), of the pendulum is constant, and for small values of \(\theta\):
+            \[
+\frac{d^2\theta}{dt^2} = -\frac{g}{L}\sin\theta \approx -\frac{g}{L}\theta
+\]
+        </li>
+        <li>This confirms the mathematical form of the motion is the same as for SHM</li>
+        <li>The function \(\theta\) can be written as \(\theta = \theta_{\text{max}} \cos(\omega t + \phi)\)</li>
+        <li>The <span class="blue-highlight">angular frequency</span> is:
+            \[
+\omega = \sqrt{\frac{g}{L}}
+\]
+        </li>
+        <li>The <span class="orange-highlight">period</span> is:
+            \[
+T = \frac{2\pi}{\omega} = 2\pi \sqrt{\frac{L}{g}}
+\]
+        </li>
+        <li>The period and frequency of a simple pendulum depend only on the <span class="blue-highlight">length of the string</span> and the <span class="orange-highlight">acceleration due to gravity</span></li>
+        <li>The period is <span class="red-highlight">independent of the mass</span></li>
+        <li>All simple pendula that are of equal length and are at the same location oscillate with the same period</li>
+    </ul>
+</div>
+
+
+
+
+
+
+
+
+<div class="slide">
+    <div class="slide-footer">© All Rights Reserved | Qeleme Exams App</div>
+    
+    <div class="slide-title">Waves</div>
+    <div class="subhead">Types, Properties, and Interference</div>
+    <div class="image-figure">
+        <img src="waves_intro.png" alt=" " onerror="this.style.display='none'; this.nextElementSibling.style.display='inline-block';">
+    </div>
+
+    <ul class="bullet-list">
+        <li>Examples of waves: <span class="blue-highlight">Sound</span>, <span class="blue-highlight">Light</span>, <span class="blue-highlight">Water</span>, <span class="blue-highlight">Radio</span>, <span class="blue-highlight">Seismic</span></li>
+        <li>A <span class="orange-highlight">wave</span> → a means of transferring <span class="red-highlight">energy</span> from one place to another</li>
+        <li>Waves are classified into different types according to their natures</li>
+    </ul>
+
+
+    <div class="image-figure">
+        <img src="waves_classification.png" alt=" " onerror="this.style.display='none'; this.nextElementSibling.style.display='inline-block';">
+    </div>
+
+    <h2>Mechanical vs Electromagnetic Waves</h2>
+    <table>
+        <thead>
+            <tr>
+                <th>Mechanical</th>
+                <th>Electromagnetic</th>
+            </tr>
+        </thead>
+        <tbody>
+            <tr>
+                <td>e.g. Water waves, waves on a rope, <span class="orange-highlight">sound</span></td>
+                <td>e.g. Radio, X-Rays, <span class="orange-highlight">Light</span></td>
+            </tr>
+            <tr>
+                <td>Must have a substance to travel through<br><br>Cannot travel in a vacuum</td>
+                <td>Does not need a substance to travel through but can travel through various substances<br><br>Can travel in a vacuum</td>
+            </tr>
+            <tr>
+                <td>Vibrations passed on from molecule to molecule</td>
+                <td>Travel at very fast speed in a vacuum: <span class="blue-highlight">\(3 \times 10^8\) m/s</span></td>
+            </tr>
+        </tbody>
+    </table>
+
+    <h2>Types of Waves</h2>
+    <h3>Transverse Waves</h3>
+    <ul class="bullet-list">
+        <li>Each element that is disturbed moves in a direction <span class="blue-highlight">perpendicular</span> to the wave motion</li>
+    </ul>
+    <div class="image-figure">
+        <img src="transverse_wave.png" alt=" " onerror="this.style.display='none'; this.nextElementSibling.style.display='inline-block';">
+    </div>
+
+    <h3>Longitudinal Waves</h3>
+    <ul class="bullet-list">
+        <li>The elements of the medium undergo displacements <span class="blue-highlight">parallel</span> to the motion of the wave</li>
+        <li>A longitudinal wave is also called a <span class="orange-highlight">compression wave</span></li>
+    </ul>
+    <div class="image-figure">
+        <img src="longitudinal_wave.png" alt=" " onerror="this.style.display='none'; this.nextElementSibling.style.display='inline-block';">
+    </div>
+
+    <h2>Amplitude and Wavelength</h2>
+    <div class="image-figure">
+        <img src="amplitude_wavelength.png" alt=" " onerror="this.style.display='none'; this.nextElementSibling.style.display='inline-block';">
+    </div>
+    <ul class="bullet-list">
+        <li><span class="blue-highlight">Amplitude \(A\)</span> → the maximum displacement of string above the equilibrium position</li>
+        <li><span class="orange-highlight">Wavelength, \(\lambda\)</span> → the distance between two successive points that behave identically</li>
+    </ul>
+
+    <h2>Waveform – A Picture of a Wave</h2>
+    <div class="image-figure">
+        <img src="waveform_snapshot.png" alt=" " onerror="this.style.display='none'; this.nextElementSibling.style.display='inline-block';">
+    </div>
+    <ul class="bullet-list">
+        <li>The <span class="orange-highlight">brown curve</span> is a "snapshot" of the wave at \(t = 0\) instant in time</li>
+        <li>The <span class="blue-highlight">blue curve</span> is that at a later time, \(t\)</li>
+        <li>The high points are <span class="red-highlight">crests</span> of the wave</li>
+        <li>The low points are <span class="red-highlight">troughs</span> of the wave</li>
+    </ul>
+    <div class="math-block">
+        <strong>Wavelength:</strong> \(\lambda = vT\)
+    </div>
+
+    <h2>Speed of a Wave</h2>
+    <div class="math-block">
+        \[
+v = f\lambda
+\]
+        Derived from the basic speed equation:<br>
+        Distance = Speed \(\times\) Time<br>
+        \[
+\lambda = vT = v/f \quad \quad T = 1/f
+\]
+    </div>
+    <ul class="bullet-list">
+        <li>This is the general equation that can be applied to many types of waves</li>
+    </ul>
+
+    <h2>Interference of Waves</h2>
+    <ul class="bullet-list">
+        <li>Two traveling waves can meet and pass through each other without being destroyed or even altered</li>
+        <li>Waves obey the <span class="blue-highlight">Superposition Principle</span></li>
+        <li>When two or more traveling waves encounter each other while moving through a medium → the resulting wave is found by adding together the displacements of the individual waves point by point
+            <ul class="compact-list" style="margin-top: 8px;">
+                <li><span class="orange-highlight">Only true for waves with small amplitudes</span></li>
+            </ul>
+        </li>
+    </ul>
+</div>
+
+
+
+
+
+
+
+<div class="slide">
+    <div class="slide-footer">© All Rights Reserved | Qeleme Exams App</div>
+    
+    <div class="slide-title">Properties of Waves</div>
+    <div class="subhead">Reflection, Refraction, Diffraction, and Interference</div>
+
+    <h2>1. Reflection</h2>
+    <ul class="bullet-list">
+        <li><span class="blue-highlight">Reflection</span> → the bouncing of a wave off an object</li>
+    </ul>
+    <div class="image-figure">
+        <img src="reflection_diagram.png" alt=" " onerror="this.style.display='none'; this.nextElementSibling.style.display='inline-block';">
+    </div>
+
+    <h2>2. Refraction</h2>
+    <ul class="bullet-list">
+        <li><span class="blue-highlight">Refraction</span> → the bending of a wave as it travels from one medium to another</li>
+        <li>When a wave travels from one medium to another → its <span class="orange-highlight">frequency does not change</span></li>
+    </ul>
+    <div class="image-figure">
+        <img src="refraction_diagram.png" alt=" " onerror="this.style.display='none'; this.nextElementSibling.style.display='inline-block';">
+    </div>
+
+    <h2>3. Diffraction</h2>
+    <ul class="bullet-list">
+        <li><span class="blue-highlight">Diffraction</span> → the spreading of waves around a slit or an obstacle</li>
+        <li>This effect is only significantly noticeable if the <span class="orange-highlight">slit width</span> is approximately the same size as the <span class="red-highlight">wavelength</span> of the waves</li>
+    </ul>
+    <div class="image-figure">
+        <img src="diffraction_diagram.png" alt=" " onerror="this.style.display='none'; this.nextElementSibling.style.display='inline-block';">
+    </div>
+
+    <h2>4. Interference</h2>
+    <ul class="bullet-list">
+        <li><span class="blue-highlight">Interference</span> → occurs when waves from two sources meet to produce a wave of different amplitude</li>
+        <li>Two types of interference → <span class="orange-highlight">Constructive Interference</span> and <span class="red-highlight">Destructive Interference</span></li>
+    </ul>
+    <div class="image-figure">
+        <img src="interference_types.png" alt=" " onerror="this.style.display='none'; this.nextElementSibling.style.display='inline-block';">
+    </div>
+
+    <h3>Constructive Interference</h3>
+    <ul class="bullet-list">
+        <li>Two waves, \(a\) and \(b\), have the same frequency and amplitude</li>
+        <li>They are <span class="blue-highlight">in phase</span></li>
+        <li>The combined wave, \(c\), has the same frequency and a <span class="orange-highlight">greater amplitude</span></li>
+    </ul>
+    <div class="image-figure">
+        <img src="constructive_waves.png" alt=" " onerror="this.style.display='none'; this.nextElementSibling.style.display='inline-block';">
+    </div>
+
+    <h3>Constructive Interference in a String</h3>
+    <ul class="bullet-list">
+        <li>Two pulses are traveling in <span class="blue-highlight">opposite directions</span></li>
+        <li>The net displacement when they overlap is the <span class="orange-highlight">sum of the displacements</span> of the pulses</li>
+        <li>Note that the pulses are <span class="red-highlight">unchanged</span> after the interference</li>
+    </ul>
+    <div class="image-figure">
+        <img src="constructive_string.png" alt=" " onerror="this.style.display='none'; this.nextElementSibling.style.display='inline-block';">
+    </div>
+
+    <h3>Destructive Interference</h3>
+    <ul class="bullet-list">
+        <li>Two waves, \(a\) and \(b\), have the same amplitude and frequency</li>
+        <li>One wave is <span class="blue-highlight">inverted</span> relative to the other</li>
+        <li>They are <span class="orange-highlight">\(180^\circ\) out of phase</span></li>
+        <li>When they combine, the waveforms <span class="red-highlight">cancel</span></li>
+    </ul>
+    <div class="image-figure">
+        <img src="destructive_waves.png" alt=" " onerror="this.style.display='none'; this.nextElementSibling.style.display='inline-block';">
+    </div>
+
+    <h3>Destructive Interference in a String</h3>
+    <ul class="bullet-list">
+        <li>Two pulses are traveling in <span class="blue-highlight">opposite directions</span></li>
+        <li>The net displacement when they overlap is <span class="orange-highlight">decreased</span> since the displacements of the pulses subtract</li>
+        <li>Note that the pulses are <span class="red-highlight">unchanged</span> after the interference</li>
+    </ul>
+    <div class="image-figure">
+        <img src="destructive_string.png" alt=" " onerror="this.style.display='none'; this.nextElementSibling.style.display='inline-block';">
+    </div>
+</div>
+
+
+
+
+
+
+
+<div class="slide">
+    <div class="slide-footer">© All Rights Reserved | Qeleme Exams App</div>
+    
+    <div class="slide-title">Resonance and The Doppler Effect</div>
+
+    <h2>Resonance</h2>
+    <ul class="bullet-list">
+        <li>When the frequency of the driving force is near the natural frequency (\(\omega \approx \omega_0\)) → an increase in amplitude occurs</li>
+        <li>This dramatic increase in the amplitude is called <span class="blue-highlight">resonance</span></li>
+        <li>The <span class="orange-highlight">natural frequency \(\omega_0\)</span> is also called the <span class="red-highlight">resonance frequency</span> of the system</li>
+        <li>At resonance → the applied force is <span class="blue-highlight">in phase</span> with the velocity and the power transferred to the oscillator is a <span class="orange-highlight">maximum</span></li>
+        <li>The applied force and \(v\) are both proportional to \(\sin(\omega t + \phi)\)</li>
+    </ul>
+
+    <h3>Power and Damping in Resonance</h3>
+    <ul class="bullet-list">
+        <li>The power delivered is \(\mathbf{F \cdot v}\)
+            <ul class="compact-list" style="margin-top: 8px;">
+                <li>This is a maximum when the force and velocity are <span class="blue-highlight">in phase</span></li>
+            </ul>
+        </li>
+        <li>The power transferred to the oscillator is a maximum</li>
+        <li>Resonance (maximum peak) occurs when driving frequency equals the natural frequency</li>
+        <li>The amplitude increases with <span class="orange-highlight">decreased damping</span></li>
+        <li>The curve broadens as the damping increases</li>
+        <li>The shape of the resonance curve depends on \(b\)</li>
+    </ul>
+
+    <div class="image-figure">
+        <img src="resonance_curve.png" alt=" " onerror="this.style.display='none'; this.nextElementSibling.style.display='inline-block';">
+    </div>
+
+    <h2>The Doppler Effect</h2>
+    <ul class="bullet-list">
+        <li>The Doppler effect is the apparent change in frequency of a wave due to the motion of the source or the observer</li>
+        <li>The observed frequency is <span class="blue-highlight">higher</span> when the source and observer are getting closer</li>
+        <li>The observed frequency is <span class="red-highlight">lower</span> when the source and observer are getting farther away</li>
+    </ul>
+
+    <div class="image-figure">
+        <img src="doppler_moving_source.png" alt=" " onerror="this.style.display='none'; this.nextElementSibling.style.display='inline-block';">
+    </div>
+
+    <h3>Stationary Source</h3>
+    <ul class="bullet-list">
+        <li>Consider a source S emitting a wave with crests 1, 2, 3 as shown</li>
+        <li>The distance between successive crests is constant → the number of crests passing a point in one second is the <span class="blue-highlight">frequency of the wave</span></li>
+        <li>These waves will pass an observer in equal intervals of time</li>
+        <li>This means that the wavelength, and the frequency, will be constant</li>
+    </ul>
+
+    <div class="image-figure">
+        <img src="doppler_stationary.png" alt=" " onerror="this.style.display='none'; this.nextElementSibling.style.display='inline-block';">
+    </div>
+
+    <h3>Moving Source</h3>
+    <ul class="bullet-list">
+        <li>In this case the source is moving to the right while emitting the waves</li>
+        <li>The result is that:
+            <ul class="compact-list" style="margin-top: 8px;">
+                <li><span class="blue-highlight">Ahead</span> of the moving source → the crests are <span class="orange-highlight">closer</span> together than crests from the stationary source would be → <span class="red-highlight">wavelength is smaller</span> and <span class="red-highlight">frequency is greater</span></li>
+                <li><span class="blue-highlight">Behind</span> the moving source → the crests are <span class="orange-highlight">further apart</span> than crests from the stationary source would be → <span class="red-highlight">wavelength is greater</span> and <span class="red-highlight">frequency is less</span></li>
+            </ul>
+        </li>
+    </ul>
+
+    <div class="image-figure">
+        <img src="doppler_moving_crests.png" alt=" " onerror="this.style.display='none'; this.nextElementSibling.style.display='inline-block';">
+    </div>
+
+    <h3>Formula</h3>
+    <div class="math-block">
+        \[
+f' = \frac{fc}{c \pm u}
+\]
+        <ul class="compact-list" style="margin-top: 10px;">
+            <li>\(f'\) → apparent frequency</li>
+            <li>\(f\) → actual frequency</li>
+            <li>\(c\) → speed of the wave</li>
+            <li>\(u\) → speed of the moving source</li>
+        </ul>
+    </div>
+
+    <h3>Example and Applications</h3>
+    <ul class="bullet-list">
+        <li><span class="orange-highlight">Example:</span> The noise from a racing car as it approaches and then moves away from an observer is an example of the Doppler effect</li>
+        <li>This is <span class="red-highlight">NOT</span> an APPLICATION of the Doppler effect</li>
+        <li><span class="blue-highlight">Applications of the Doppler Effect:</span>
+            <ul class="compact-list" style="margin-top: 8px;">
+                <li>Police speed traps</li>
+                <li>Measuring the red shift of galaxies in astronomy</li>
+            </ul>
+        </li>
+    </ul>
+</div>
+
+
+
+
+
+
+
+
+
+
+<div class="slide">
+    <div class="slide-footer">© All Rights Reserved | Qeleme Exams App</div>
+    
+    <div class="slide-title">Image Formation by Thin Lenses and Mirrors</div>
+    <div class="subhead">Mirrors, Lenses, and Types of Images</div>
+
+    <h2>Mirrors and Lenses</h2>
+    <ul class="bullet-list">
+        <li>The development of mirrors and lenses led to the <span class="blue-highlight">microscopes</span> and <span class="blue-highlight">telescopes</span></li>
+        <li>Allows the study of objects from microbes to distant planets</li>
+        <li>Images can be formed by:
+            <ul class="compact-list" style="margin-top: 8px;">
+                <li><span class="orange-highlight">Reflection</span> from mirrors</li>
+                <li><span class="orange-highlight">Refraction</span> through lenses</li>
+                <li><span class="red-highlight">Combinations</span> of these</li>
+            </ul>
+        </li>
+    </ul>
+
+    <div class="image-figure">
+        <img src="mirrors_lenses_intro.png" alt=" " onerror="this.style.display='none'; this.nextElementSibling.style.display='inline-block';">
+    </div>
+
+    <h2>Notation for Mirrors and Lenses</h2>
+    <ul class="bullet-list">
+        <li><span class="blue-highlight">Object distance \(p\)</span> → from the object \(O\) to the mirror or lens</li>
+        <li><span class="orange-highlight">Image distance \(q\)</span> → from the image \(I\) to the mirror or lens</li>
+    </ul>
+
+    <div class="image-figure">
+        <img src="notation_pq.png" alt=" " onerror="this.style.display='none'; this.nextElementSibling.style.display='inline-block';">
+    </div>
+
+    <h2>Formation and Types of Images</h2>
+    <ul class="bullet-list">
+        <li>Images are formed at the point where rays <span class="blue-highlight">actually intersect</span></li>
+        <li><span class="orange-highlight">Real images</span> → formed at the point the rays of light actually intersect
+            <ul class="compact-list" style="margin-top: 8px;">
+                <li>Can be displayed on screens</li>
+            </ul>
+        </li>
+        <li><span class="red-highlight">Virtual images</span> → formed at the point the rays of light <span class="blue-highlight">appear</span> to originate
+            <ul class="compact-list" style="margin-top: 8px;">
+                <li>The light appears to diverge from that point</li>
+                <li>Cannot be displayed on screens</li>
+            </ul>
+        </li>
+    </ul>
+	
+
+    <div class="image-figure">
+        <img src="notation_pq2.png" alt=" " onerror="this.style.display='none'; this.nextElementSibling.style.display='inline-block';">
+    </div>
+
+    <h2>Flat Mirror Properties</h2>
+    <ul class="bullet-list">
+        <li>Properties of the image can be determined by geometry (triangles \(PQR\) and \(P'QR\) are identical)</li>
+        <li>The image is as far behind the mirror as the object is in front → \(p = |q|\)</li>
+        <li>The image is unmagnified → \(h' = h\) and \(M = 1\)</li>
+        <li>The image is <span class="blue-highlight">virtual</span></li>
+        <li>The image is <span class="orange-highlight">upright</span> (same orientation as the object)</li>
+        <li>There is an apparent <span class="red-highlight">left-right reversal</span> in the image</li>
+    </ul>
+
+    <div class="image-figure">
+        <img src="flat_mirror_diagram.png" alt=" " onerror="this.style.display='none'; this.nextElementSibling.style.display='inline-block';">
+    </div>
+
+    <h2>Thin Lenses</h2>
+    <ul class="bullet-list">
+        <li>A thin lens consists of a piece of glass or plastic, ground so that each of its two refracting surfaces is a segment of either a sphere or a plane</li>
+        <li>Lenses are commonly used to form images by <span class="blue-highlight">refraction</span> in optical instruments</li>
+    </ul>
+
+    <h3>Converging Lenses</h3>
+    <ul class="bullet-list">
+        <li>Examples: Biconvex, Convex-concave, Plano-convex</li>
+        <li>They have <span class="orange-highlight">positive</span> focal lengths</li>
+        <li>They are <span class="blue-highlight">thickest in the middle</span></li>
+        <li>Parallel rays pass through the lens and <span class="red-highlight">converge</span> at the focal point</li>
+    </ul>
+
+    <div class="image-figure">
+        <img src="converging_lens_shapes.png" alt=" " onerror="this.style.display='none'; this.nextElementSibling.style.display='inline-block';">
+    </div>
+
+    <h3>Diverging Lenses</h3>
+    <ul class="bullet-list">
+        <li>Examples: Biconcave, Convex-concave, Plano-concave</li>
+        <li>They have <span class="orange-highlight">negative</span> focal lengths</li>
+        <li>They are <span class="blue-highlight">thickest at the edges</span></li>
+        <li>Parallel rays <span class="red-highlight">diverge</span> after passing through the lens</li>
+        <li>The focal point is the point where the rays <span class="blue-highlight">appear to have originated</span></li>
+    </ul>
+
+    <div class="image-figure">
+        <img src="diverging_lens_shapes.png" alt=" " onerror="this.style.display='none'; this.nextElementSibling.style.display='inline-block';">
+    </div>
+
+    <h2>Focal Length of Lenses</h2>
+    <ul class="bullet-list">
+        <li>The focal length, \(f\), is the image distance that corresponds to an <span class="blue-highlight">infinite object distance</span> (same as for mirrors)</li>
+        <li>A thin lens has <span class="orange-highlight">two focal points</span>, corresponding to parallel rays from the left and from the right</li>
+        <li>A thin lens is one in which the distance between the surface of the lens and the center of the lens is negligible</li>
+    </ul>
+
+    <div class="image-figure">
+        <img src="lens_focal_points.png" alt=" " onerror="this.style.display='none'; this.nextElementSibling.style.display='inline-block';">
+    </div>
+
+    <h2>Focal Length of a Converging Lens</h2>
+
+    <div class="image-figure">
+        <img src="converging_lens_focal.png" alt=" " onerror="this.style.display='none'; this.nextElementSibling.style.display='inline-block';">
+    </div>
+
+    <ul class="bullet-list">
+        <li>The parallel rays pass through the lens and <span class="blue-highlight">converge</span> at the <span class="orange-highlight">focal point</span></li>
+        <li>The parallel rays can come from the <span class="blue-highlight">left</span> or <span class="orange-highlight">right</span> of the lens</li>
+    </ul>
+
+
+    <h2>Focal Length of a Diverging Lens</h2>
+
+    <div class="image-figure">
+        <img src="diverging_lens_focal.png" alt=" " onerror="this.style.display='none'; this.nextElementSibling.style.display='inline-block';">
+    </div>
+
+    <ul class="bullet-list">
+        <li>The parallel rays <span class="red-highlight">diverge</span> after passing through the diverging lens</li>
+        <li>The <span class="orange-highlight">focal point</span> is the point where the rays <span class="blue-highlight">appear to have originated</span></li>
+    </ul>
+</div>
+
+
+
+
+
+
+<div class="slide">
+    <div class="slide-footer">© All Rights Reserved | Qeleme Exams App</div>
+    
+    <div class="slide-title">Lens Equations and Ray Diagrams</div>
+    <div class="subhead">Sign Conventions, Focal Length, and Image Formation</div>
+
+    <h2>Lens Equations</h2>
+    <ul class="bullet-list">
+        <li>The geometric derivation of the equations is very similar to that of mirrors</li>
+    </ul>
+    <div class="math-block">
+        \[
+ M = \frac{h'}{h} = -\frac{q}{p} \quad \text{and} \quad \frac{1}{p} + \frac{1}{q} = \frac{1}{f} 
+\]
+    </div>
+    <div class="image-figure">
+        <img src="lens_equation_diagram.png" alt=" " onerror="this.style.display='none'; this.nextElementSibling.style.display='inline-block';">
+    </div>
+
+    <h2>Lens Equations and Signs</h2>
+    <ul class="bullet-list">
+        <li>The equations can be used for both <span class="blue-highlight">converging</span> and <span class="orange-highlight">diverging</span> lenses</li>
+        <li>A converging lens has a <span class="blue-highlight">positive</span> focal length</li>
+        <li>A diverging lens has a <span class="orange-highlight">negative</span> focal length</li>
+        <li>Sign conventions based on the diagram:
+            <ul class="compact-list" style="margin-top: 8px;">
+                <li>Front (virtual) side → \(p\) positive, \(q\) negative</li>
+                <li>Back (real) side → \(p\) negative, \(q\) positive</li>
+            </ul>
+        </li>
+    </ul>
+    <div class="image-figure">
+        <img src="lens_signs_diagram.png" alt=" " onerror="this.style.display='none'; this.nextElementSibling.style.display='inline-block';">
+    </div>
+
+    <h2>Sign Conventions, Table</h2>
+    <table>
+        <thead>
+            <tr>
+                <th>Quantity</th>
+                <th>Symbol</th>
+                <th>In Front</th>
+                <th>In Back</th>
+                <th>Convergent</th>
+                <th>Divergent</th>
+            </tr>
+        </thead>
+        <tbody>
+            <tr>
+                <td>Object location</td>
+                <td>\(p\)</td>
+                <td>+</td>
+                <td>-</td>
+                <td></td>
+                <td></td>
+            </tr>
+            <tr>
+                <td>Image location</td>
+                <td>\(q\)</td>
+                <td>-</td>
+                <td>+</td>
+                <td></td>
+                <td></td>
+            </tr>
+            <tr>
+                <td>Lens radii</td>
+                <td>\(R_1, R_2\)</td>
+                <td>-</td>
+                <td>+</td>
+                <td></td>
+                <td></td>
+            </tr>
+            <tr>
+                <td>Focal length</td>
+                <td>\(f\)</td>
+                <td></td>
+                <td></td>
+                <td>+</td>
+                <td>-</td>
+            </tr>
+        </tbody>
+    </table>
+
+    <h2>Focal Length for a Lens</h2>
+    <ul class="bullet-list">
+        <li>The focal length of a lens is related to the curvature of its front and back surfaces and the index of refraction of the material</li>
+    </ul>
+    <div class="math-block">
+        \[
+ \frac{1}{f} = (n-1)\left(\frac{1}{R_1} - \frac{1}{R_2}\right) 
+\]
+        This is called the <span class="blue-highlight">lens-maker's equation</span>
+    </div>
+
+    <h3>Signs of \(R_1\) and \(R_2\)</h3>
+    <div class="image-figure">
+        <img src="lens_radii_signs.png" alt=" " onerror="this.style.display='none'; this.nextElementSibling.style.display='inline-block';">
+    </div>
+
+    <h2>Ray Diagrams for Thin Lenses</h2>
+    <ul class="bullet-list">
+        <li>Three rays are drawn:
+            <ul class="compact-list" style="margin-top: 8px;">
+                <li><span class="blue-highlight">1st ray:</span> parallel to the principal axis and then passes through (or appears to come from) one of the focal points \(F\)</li>
+                <li><span class="orange-highlight">2nd ray:</span> drawn through the center of the lens \(C\) and continues in a straight line</li>
+                <li><span class="red-highlight">3rd ray:</span> drawn through the other focal point \(F\) and emerges from the lens parallel to the principal axis (not shown)</li>
+            </ul>
+        </li>
+        <li>There are an infinite number of rays, these are convenient</li>
+    </ul>
+    <div class="image-figure">
+        <img src="ray_diagram_basics.png" alt=" " onerror="this.style.display='none'; this.nextElementSibling.style.display='inline-block';">
+    </div>
+
+    <h2>Ray Diagram Examples</h2>
+    <ul class="bullet-list">
+        <li>Note the changes in the image as the object moves through the focal point</li>
+    </ul>
+    <div class="image-figure">
+        <img src="ray_diagram_examples.png" alt=" " onerror="this.style.display='none'; this.nextElementSibling.style.display='inline-block';">
+    </div>
+
+    <h3>Converging Lens, \(p > f\)</h3>
+    <ul class="bullet-list">
+        <li>The image is <span class="blue-highlight">real</span></li>
+        <li>The image is <span class="orange-highlight">inverted</span></li>
+        <li>The image is on the <span class="red-highlight">back side</span> of the lens</li>
+    </ul>
+    <div class="image-figure">
+        <img src="converging_p_gt_f.png" alt=" " onerror="this.style.display='none'; this.nextElementSibling.style.display='inline-block';">
+    </div>
+
+    <h3>Converging Lens, \(p < f\)</h3>
+    <ul class="bullet-list">
+        <li>The image is <span class="blue-highlight">virtual</span></li>
+        <li>The image is <span class="orange-highlight">upright</span></li>
+        <li>The image is on the <span class="red-highlight">front side</span> of the lens</li>
+    </ul>
+    <div class="image-figure">
+        <img src="converging_p_lt_f.png" alt=" " onerror="this.style.display='none'; this.nextElementSibling.style.display='inline-block';">
+    </div>
+
+    <h3>Diverging Lens</h3>
+    <ul class="bullet-list">
+        <li>The image is <span class="blue-highlight">virtual</span></li>
+        <li>The image is <span class="orange-highlight">upright</span></li>
+        <li>The image is on the <span class="red-highlight">front side</span> of the lens</li>
+    </ul>
+    <div class="image-figure">
+        <img src="diverging_lens_ray.png" alt=" " onerror="this.style.display='none'; this.nextElementSibling.style.display='inline-block';">
+    </div>
+</div>
+<script>
+    document.addEventListener("DOMContentLoaded", function() {
+        if (typeof renderMathInElement !== 'undefined') {
+            renderMathInElement(document.body, {
+                delimiters: [
+                    {left: '$$', right: '$$', display: true},
+                    {left: '$', right: '$', display: false},
+                    {left: '\\(', right: '\\)', display: false},
+                    {left: '\\[', right: '\\]', display: true}
+                ],
+                throwOnError: false
+            });
+        }
+    });
+</script>
+</body>
+</html>
