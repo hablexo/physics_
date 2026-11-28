@@ -1,0 +1,2181 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, user-scalable=yes">
+    <title>  </title>
+    <!-- KaTeX CSS + JS -->
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/katex@0.16.8/dist/katex.min.css">
+    <script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.8/dist/katex.min.js"></script>
+    <script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.8/dist/contrib/auto-render.min.js" onload="renderMathInElement(document.body, {delimiters: [{left: '$$', right: '$$', display: true},{left: '$', right: '$', display: false},{left: '\\(', right: '\\)', display: false},{left: '\\[', right: '\\]', display: true}], throwOnError: false});"></script>
+<style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            background: #0a1f1a;
+            font-family: 'Segoe UI', 'Roboto', 'Helvetica Neue', sans-serif;
+            padding: 30px 20px;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+        }
+
+        .slide {
+            position: relative;
+            max-width: 1100px;
+            width: 100%;
+            background: linear-gradient(145deg, #0e2a22 0%, #0a231c 100%);
+            border-radius: 28px;
+            box-shadow: 0 20px 35px -12px rgba(0,0,0,0.5);
+            padding: 32px 38px 50px 38px;
+            margin-bottom: 40px;
+            border: 1px solid #2a5a4a;
+            color: #ffffff;
+            overflow: hidden;
+            isolation: isolate;
+        }
+
+        .slide:last-child {
+            margin-bottom: 0;
+        }
+
+        .slide::before {
+            content: "QELEME EXAMS";
+            position: absolute;
+            top: 50%;
+            left: 50%;
+            transform: translate(-50%, -50%) rotate(-25deg);
+            font-family: 'Segoe UI', 'Georgia', serif;
+            font-size: 2.8rem;
+            font-weight: 800;
+            color: rgba(91, 192, 168, 0.12);
+            pointer-events: none;
+            z-index: 10000;
+            white-space: nowrap;
+            letter-spacing: 8px;
+            text-transform: uppercase;
+            text-shadow: none;
+            width: 100%;
+            text-align: center;
+            margin: 0;
+            padding: 0;
+        }
+
+        .slide > * {
+            position: relative;
+            z-index: 1;
+        }
+
+        .slide * {
+            z-index: auto !important;
+        }
+
+        .slide :not(.slide::before) {
+            z-index: auto;
+        }
+
+        .slide > * {
+            position: relative;
+            z-index: 1;
+        }
+
+        .slide .col, .slide .math-block, .slide .callout, .slide .image-figure, .slide .two-columns {
+            position: relative;
+            z-index: 1;
+        }
+
+        .slide-footer {
+            position: absolute;
+            bottom: 12px;
+            left: 0;
+            right: 0;
+            text-align: center;
+            font-size: 0.6rem;
+            color: rgba(155, 199, 187, 0.55);
+            font-family: monospace;
+            pointer-events: none;
+            z-index: 1;
+        }
+
+        .slide-title {
+            font-size: 2.2rem;
+            font-weight: 700;
+            color: #f5d742;
+            margin-bottom: 10px;
+            border-left: 5px solid #5bc0a8;
+            padding-left: 20px;
+        }
+
+        .subhead {
+            font-size: 1.2rem;
+            font-weight: 400;
+            color: #f5d742;
+            margin-bottom: 22px;
+            padding-left: 26px;
+            border-bottom: 1px solid #2a5a4a;
+            padding-bottom: 10px;
+        }
+
+        h2 {
+            font-size: 1.6rem;
+            font-weight: 600;
+            color: #f5d742;
+            margin: 18px 0 12px 0;
+            border-left: 3px solid #5bc0a8;
+            padding-left: 14px;
+        }
+
+        h3 {
+            font-size: 1.3rem;
+            font-weight: 600;
+            color: #f5e29e;
+            margin: 10px 0 6px 0;
+        }
+
+        p, li, .bullet-list li, .compact-list li, .callout, .math-block, .image-caption, .col p, .col li, td, th {
+            color: #ffffff;
+            font-size: 1.05rem;
+            line-height: 1.5;
+        }
+
+        .math-block .katex, .math-block .katex * {
+            color: #ffffff;
+        }
+
+        .highlight {
+            background: #1a4036;
+            padding: 2px 10px;
+            border-radius: 20px;
+            font-family: monospace;
+            font-size: 0.9rem;
+            display: inline-block;
+            color: #ffffff;
+        }
+
+        .blue-highlight {
+            color: #6bc8ff !important;
+            font-weight: 600;
+        }
+
+        .red-highlight {
+            color: #ff8a7a !important;
+            font-weight: 600;
+        }
+
+        .orange-highlight {
+            color: #ffb347 !important;
+            font-weight: 600;
+        }
+
+        strong.blue-highlight, b.blue-highlight {
+            color: #6bc8ff !important;
+        }
+        strong.red-highlight, b.red-highlight {
+            color: #ff8a7a !important;
+        }
+
+        .bullet-list {
+            list-style: none;
+            margin: 8px 0 14px 0;
+            padding-left: 0;
+        }
+        .bullet-list li {
+            font-size: 1.05rem;
+            margin-bottom: 8px;
+            position: relative;
+            padding-left: 22px;
+        }
+        .bullet-list li::before {
+            content: "▹";
+            position: absolute;
+            left: 0;
+            color: #5bc0a8;
+            font-weight: 500;
+            font-size: 1rem;
+        }
+
+        .compact-list {
+            list-style: none;
+            margin: 6px 0 10px 0;
+            padding-left: 0;
+        }
+        .compact-list li {
+            font-size: 1rem;
+            margin-bottom: 5px;
+            position: relative;
+            padding-left: 20px;
+        }
+        .compact-list li::before {
+            content: "◦";
+            position: absolute;
+            left: 0;
+            color: #7acfb8;
+            font-size: 0.95rem;
+        }
+
+        .two-columns {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 22px;
+            margin: 14px 0;
+        }
+        .col {
+            background: #0f2c23;
+            border-radius: 20px;
+            padding: 16px 18px;
+            border: 1px solid #2a5a4a;
+        }
+        .col .bullet-list li::before {
+            color: #5bc0a8;
+        }
+
+        .math-block {
+            background: #0a241d;
+            padding: 14px 18px;
+            border-radius: 18px;
+            margin: 14px 0;
+            border-left: 5px solid #5bc0a8;
+            overflow-x: auto;
+            font-size: 1rem;
+        }
+        .math-block .katex {
+            font-size: 1.05em;
+        }
+
+        .callout {
+            background: #0e2a22;
+            border-left: 5px solid #5bc0a8;
+            border-radius: 18px;
+            padding: 12px 18px;
+            margin: 14px 0;
+            font-size: 1rem;
+        }
+
+        .image-figure {
+            margin: 16px 0;
+            text-align: center;
+        }
+        .image-figure img {
+            max-width: 75%;
+            height: auto;
+            max-height: 210px;
+            border-radius: 12px;
+            border: 1px solid #3a7a64;
+            background: #0a241d;
+            object-fit: contain;
+        }
+        .image-caption {
+            font-size: 0.75rem;
+            color: #9bc7bb;
+            margin-top: 5px;
+        }
+        .image-placeholder-note {
+            background: #0a241d;
+            border-radius: 12px;
+            padding: 10px 16px;
+            text-align: center;
+            margin: 12px 0;
+            border: 1px dashed #5bc0a8;
+            color: #9bc7bb;
+            font-size: 0.8rem;
+            display: inline-block;
+        }
+
+        table {
+            width: 100%;
+            border-collapse: collapse;
+            background: #0f2c23;
+            border-radius: 14px;
+            font-size: 0.95rem;
+            margin: 16px 0;
+        }
+        th, td {
+            border: 1px solid #2a5a4a;
+            padding: 8px 10px;
+            text-align: center;
+            color: #ffffff;
+        }
+        th {
+            background: #1a4036;
+            color: #f5d742;
+        }
+
+        .inline-arrow {
+            font-weight: 500;
+            color: #8bcbae;
+            margin: 0 2px;
+        }
+
+        @media (max-width: 750px) {
+            .slide { padding: 24px 22px 50px 22px; }
+            .two-columns { grid-template-columns: 1fr; gap: 16px; }
+            .slide-title { font-size: 1.9rem; }
+            .image-figure img { max-width: 85%; max-height: 180px; }
+            .slide::before { font-size: 2rem; letter-spacing: 4px; opacity: 0.6; }
+            .slide-footer { font-size: 0.55rem; bottom: 8px; }
+            p, li, .bullet-list li { font-size: 1rem; }
+        }
+
+        /* PRINT STYLES - each slide stays on ONE page (no cutting) */
+       /* PRINT STYLES - each slide stays on ONE page (no cutting) */
+@media print {
+    @page {
+        margin: 0;
+        size: auto;
+    }
+    
+    html, body {
+        background: #0a231c;
+        margin: 0;
+        padding: 0;
+    }
+    
+    body {
+        background: #0a231c;
+        padding: 0;
+    }
+    
+    .slide {
+        position: relative;
+        background: linear-gradient(145deg, #0e2a22 0%, #0a231c 100%);
+        border: none;  /* ← REMOVED BORDER FOR PRINT */
+        box-shadow: none;
+        margin: 0;
+        margin-bottom: 0;
+        padding: 0.35in 0.4in 0.55in 0.4in;
+        border-radius: 0;
+        page-break-after: always;
+        page-break-inside: avoid;
+        break-inside: avoid;
+        overflow: visible;
+        isolation: isolate;
+    }
+    
+    .slide:last-child {
+        page-break-after: auto;
+    }
+    
+   .slide::before {
+        content: "QELEME EXAMS";
+        position: absolute;
+        top: 50%;
+        left: 50%;
+        transform: translate(-50%, -50%) rotate(-25deg);
+        font-size: 3rem;
+        font-weight: 800;
+        color: rgba(91, 192, 168, 0.08);  /* ← Changed from 0.25 to 0.08 (much lighter) */
+        white-space: nowrap;
+        letter-spacing: 6px;
+        z-index: 10000;
+        -webkit-print-color-adjust: exact;
+        print-color-adjust: exact;
+    }
+    
+    .slide-footer {
+        position: absolute;
+        bottom: 12px;
+        left: 0;
+        right: 0;
+        font-size: 0.55rem;
+        color: rgba(155, 199, 187, 0.6);
+        text-align: center;
+        -webkit-print-color-adjust: exact;
+        print-color-adjust: exact;
+        z-index: 1;
+    }
+    
+    * {
+        -webkit-print-color-adjust: exact;
+        print-color-adjust: exact;
+        color-adjust: exact;
+    }
+    
+    .image-figure img {
+        max-height: 180px;
+        max-width: 65%;
+    }
+    
+    .slide > * {
+        z-index: 1;
+        position: relative;
+    }
+
+    /* Prevent headings from being left alone at the bottom of a page */
+    h1, h2, h3, h4, .slide-title, .subhead {
+        page-break-after: avoid;
+        page-break-inside: avoid;
+        break-after: avoid;
+    }
+
+    /* Keep headings with at least 3 lines of following content */
+    h2, h3, .slide-title {
+        orphans: 3;
+        widows: 3;
+    }
+
+    /* Prevent callouts, tables, and columns from breaking */
+    .callout, .math-block, table, .two-columns, .col {
+        page-break-inside: avoid;
+        break-inside: avoid;
+    }
+
+    /* Ensure list items stay together when possible */
+    li {
+        page-break-inside: avoid;
+        break-inside: avoid;
+    }
+
+    /* For long lists, allow breaks but keep minimum 3 items together */
+    ul, .bullet-list, .compact-list {
+        orphans: 3;
+        widows: 3;
+    }
+}
+
+        .katex { color: #ffffff; }
+        .katex .mord, .katex .mbin, .katex .mrel { color: #f0f9f5; }
+    </style>
+</head>
+<body>
+
+
+  <!-- Cover Page -->
+
+<div class="slide" style="display: flex; flex-direction: column; justify-content: center; align-items: center; text-align: center; background: linear-gradient(135deg, #0a2a1f 0%, #071a12 100%); padding: 60px 40px;">
+    <div class="slide-footer" style="position: absolute; bottom: 20px; left: 0; right: 0;">© All Rights Reserved | Qeleme Exams App</div>
+    
+    <!-- Logo Image -->
+    <div style="width: 120px; height: 120px; margin-bottom: 30px;">
+        <img src="Qeleme_Exams.png" alt="Qeleme Exams Logo" style="width: 100%; height: 100%; object-fit: contain; border-radius: 50%; box-shadow: 0 20px 35px -8px rgba(0,0,0,0.4), 0 0 0 4px rgba(91,192,168,0.2);">
+    </div>
+    
+    <!-- App Name -->
+    <div style="margin-bottom: 20px;">
+        <span style="font-size: 1.2rem; font-weight: 500; color: #5bc0a8; letter-spacing: 4px; text-transform: uppercase;">Qeleme Exams</span>
+    </div>
+    
+    <!-- Main Title -->
+    <h1 style="font-size: 3.2rem; font-weight: 800; color: #f5d742; margin: 15px 0 10px 0; text-shadow: 0 2px 10px rgba(0,0,0,0.3); letter-spacing: -0.5px;">
+        General Physics
+    </h1>
+    
+    <div style="width: 80px; height: 3px; background: #5bc0a8; margin: 20px auto;"></div>
+    
+    <h2 style="font-size: 2rem; font-weight: 600; color: #ffffff; margin: 10px 0 25px 0; border-left: none; padding-left: 0;">
+        Chapter 6
+    </h2>
+    
+    <div style="background: rgba(91,192,168,0.15); padding: 12px 28px; border-radius: 50px; margin-bottom: 40px; border: 1px solid rgba(91,192,168,0.3);">
+        <span style="font-size: 1rem; color: #9bc7bb; letter-spacing: 1px;">ELECTROMAGNETISM AND ELECTRONICS 
+
+</span>
+    </div>
+    
+    <!-- Prepared by line 	 -->
+ <div style="margin-bottom: 25px;">
+        <span style="font-size: 0.85rem; color: #9bc7bb;">Instructor: <strong style="color: #f5d742;">Mr. Dagim</strong></span>
+    </div> 
+    <div style="margin-top: 40px; padding-top: 30px; border-top: 1px solid rgba(91,192,168,0.3); width: 80%;">
+        <p style="font-size: 0.85rem; color: #9bc7bb; margin: 5px 0;">
+            <strong style="color: #f5d742;">Prepared by Qeleme Exams - Learn. Practice. Win</strong>
+        </p>
+        <p style="font-size: 0.75rem; color: #6a9e8e; margin-top: 10px;">
+             Interactive Learning Resource 
+        </p>
+    </div>
+    
+    <!-- Decorative dots -->
+    <div style="position: absolute; bottom: 80px; left: 20px; opacity: 0.3;">
+        <div style="width: 6px; height: 6px; background: #5bc0a8; border-radius: 50%; margin: 4px 0;"></div>
+        <div style="width: 6px; height: 6px; background: #5bc0a8; border-radius: 50%; margin: 4px 0;"></div>
+        <div style="width: 6px; height: 6px; background: #5bc0a8; border-radius: 50%; margin: 4px 0;"></div>
+    </div>
+    <div style="position: absolute; top: 80px; right: 20px; opacity: 0.3;">
+        <div style="width: 6px; height: 6px; background: #5bc0a8; border-radius: 50%; margin: 4px 0;"></div>
+        <div style="width: 6px; height: 6px; background: #5bc0a8; border-radius: 50%; margin: 4px 0;"></div>
+        <div style="width: 6px; height: 6px; background: #5bc0a8; border-radius: 50%; margin: 4px 0;"></div>
+    </div>
+</div>
+
+
+
+
+<div class="slide">
+    <div class="slide-footer">© All Rights Reserved | Qeleme Exams App</div>
+    
+    <div class="slide-title">Contents</div>
+    <div class="two-columns">
+        <div class="col">
+            <h3 style="color: #f5d742;">🔹 Coulomb's Law & Electric Fields</h3>
+            
+            <h3 style="color: #f5d742; margin-top: 15px;">🔹 Electric Potential</h3>
+
+            <h3 style="color: #f5d742; margin-top: 15px;">🔹 Current, Resistance & Ohm's Law</h3>
+            
+            <h3 style="color: #f5d742; margin-top: 15px;">🔹 Electrical Energy & Power</h3>
+
+            <h3 style="color: #f5d742; margin-top: 15px;">🔹 Equivalent Resistance & Kirchhoff's Rule</h3>
+        </div>
+        
+        <div class="col">
+            <h3 style="color: #f5d742;">🔹 Magnetic Field & Magnetic Flux</h3>
+            
+            <h3 style="color: #f5d742; margin-top: 15px;">🔹 Electromagnetic Induction</h3>
+
+            <h3 style="color: #f5d742; margin-top: 15px;">🔹 Insulators, Conductors & Semiconductors</h3>
+
+            <h3 style="color: #f5d742; margin-top: 15px;">🔹 Diodes</h3>
+
+            <h3 style="color: #f5d742; margin-top: 15px;">🔹 Transistors & Logic Gates</h3>
+        </div>
+    </div>
+</div>
+
+
+
+<div class="slide">
+    <div class="slide-footer">© All Rights Reserved | Qeleme Exams App</div>
+    
+    <div class="slide-title">6.1. Coulomb's Law and Electric Fields</div>
+    <div class="subhead">Electric Charge, Interactions, and Coulomb's Law</div>
+
+    <h2>Electric Charge</h2>
+    <ul class="bullet-list">
+        <li>Electric charge → <span class="blue-highlight">inherent property of matter</span> that causes it to experience electrical and magnetic characteristics</li>
+        <li>Observed in → electronic devices (computers, cell phones, TV) and natural phenomena (lightning)</li>
+    </ul>
+
+    <h2>Kinds of Electric Charges</h2>
+    <ul class="bullet-list">
+        <li>Two basic types of charges in nature:
+            <ul class="compact-list" style="margin-top: 8px;">
+                <li><span class="blue-highlight">Positive charge</span> → carried by a proton</li>
+                <li><span class="red-highlight">Negative charge</span> → carried by an electron</li>
+            </ul>
+        </li>
+        <li>Charge → physical property and a <span class="orange-highlight">measurable quantity</span></li>
+        <li>SI unit → <span class="blue-highlight">Coulomb (C)</span>, symbol → Q or q</li>
+        <li>Smallest amount of charge → charge of an electron, \(1e = 1.6 \times 10^{-19} \text{ C}\)</li>
+    </ul>
+
+    <h2>Interaction of Electric Charges</h2>
+    <ul class="bullet-list">
+        <li>Governed by the basic law of electrostatics:
+            <ul class="compact-list" style="margin-top: 8px;">
+                <li><span class="blue-highlight">Like charges repel</span> each other</li>
+                <li><span class="orange-highlight">Unlike charges attract</span> each other</li>
+            </ul>
+        </li>
+        <li>Electric force → exerted by two charged objects on each other</li>
+        <li>Magnitude of force → <span class="blue-highlight">directly proportional</span> to the net charge on each object and <span class="red-highlight">inversely proportional</span> to the square of the distance between them</li>
+        <li>Direction of force → along the line joining the two objects, dictated by the signs of the charges</li>
+    </ul>
+
+    <div class="image-figure">
+        <img src="coulombs_law_forces.png" alt="Electrostatic force between point charges" onerror="this.style.display='none'; this.nextElementSibling.style.display='inline-block';">
+        <div class="image-caption">Figure 6.1: Electrostatic force between point charges (a) like charges (b) unlike charges</div>
+        <div class="image-placeholder-note" style="display:none;">[coulombs_law_forces.png]</div>
+    </div>
+
+    <h2>Quantitative Coulomb's Law</h2>
+    <div class="math-block">
+        <strong>Proportional Relationship:</strong><br>
+        \[
+ F_{12} \propto \frac{q_1 q_2}{r_{12}^2} 
+\]
+    </div>
+    
+    <div class="math-block">
+        <strong>Coulomb's Law Equation:</strong><br>
+        \[
+ \vec{F}_{12}(r) = K \frac{|q_1 q_2|}{r_{12}^2} \hat{r} 
+\]
+    </div>
+
+    <div class="math-block">
+        <strong>Proportionality Constant:</strong><br>
+        \[
+ K = \frac{1}{4\pi\epsilon_0} = 9.0 \times 10^9 \frac{N \cdot m^2}{C^2} 
+\]
+        Where \(\epsilon_0\) → <span class="orange-highlight">permittivity of free space</span><br>
+        \[
+ \epsilon_0 = 8.85 \times 10^{-12} \frac{C^2}{N \cdot m^2} 
+\]
+    </div>
+</div>
+
+
+
+
+<div class="slide">
+    <div class="slide-footer">© All Rights Reserved | Qeleme Exams App</div>
+    
+    <div class="slide-title">Electric Forces Due to System of Point Charges</div>
+    
+    <ul class="bullet-list">
+        <li>For a system of N point charges → net electric force on a test charge is the <span class="blue-highlight">vector sum</span> of individual forces exerted on it</li>
+        <li>Calculated by taking the force from each source charge one at a time and adding them as vectors</li>
+        <li>This is known as the <span class="orange-highlight">principle of superposition</span> → one of the most important features of electric force</li>
+    </ul>
+
+    <div class="math-block">
+        <strong>Mathematical Form:</strong><br>
+        \[
+ \vec{F} = K \sum_{i=1}^{N} \frac{q_i q_0}{r_{i0}^2} \hat{r}_{i0} 
+\]
+    </div>
+
+   <h2>Example</h2>
+<div class="callout">
+    <strong>Question:</strong> The force between two identical charges separated by 1 cm is equal to 90 N. What is the magnitude of the two charges?
+</div>
+
+<div class="math-block">
+    <strong>Solution:</strong><br>
+
+    <div class="image-figure">
+        <img src="force_diagram.png" alt="Force diagram of two identical charges" onerror="this.style.display='none'; this.nextElementSibling.style.display='inline-block';">
+        <div class="image-placeholder-note" style="display:none;">[force_diagram.png]</div>
+    </div>
+
+    <strong>Given:</strong><br>
+    \(F = 90 \text{ N}\)<br>
+    \(q_1 = q_2 = q\) (identical charges)<br>
+    \(r = 1 \text{ cm} = 0.01 \text{ m}\)<br><br>
+
+    <strong>Step 1:</strong> Use Coulomb's Law equation<br>
+    \[
+    F = \frac{k q_1 q_2}{r^2}
+    \]
+
+    <strong>Step 2:</strong> Substitute \(q_1 = q_2 = q\) into the equation<br>
+    \[
+    F = \frac{k q^2}{r^2}
+    \]
+    \[
+    q^2 = \frac{F r^2}{k}
+    \]
+
+    <strong>Step 3:</strong> Enter the values (converting cm to m), using \(k = 9.0 \times 10^9 \text{ N}\cdot\text{m}^2/\text{C}^2\)<br>
+    \[
+    q = \sqrt{\frac{90 \text{ N} \cdot (0.01 \text{ m})^2}{9.0 \times 10^9 \text{ N}\cdot\text{m}^2/\text{C}^2}}
+    \]
+
+    <strong>Step 4:</strong> Solve for \(q\)<br>
+    \[
+    q = \sqrt{\frac{90 \times 1.0 \times 10^{-4}}{9.0 \times 10^9}}
+    \]
+    \[
+    q = \sqrt{1.0 \times 10^{-12}}
+    \]
+    \[
+    q = \pm 1.00 \times 10^{-6} \text{ C} = \pm 1.0 \mu\text{C}
+    \]
+    <br>
+    <span class="blue-highlight">Since the charges are identical, they are either both positive or both negative. This force is repulsive.</span>
+</div>
+
+</div>
+
+<div class="slide">
+    <div class="slide-footer">© All Rights Reserved | Qeleme Exams App</div>
+    
+    <div class="slide-title">Electric Field</div>
+    
+    <ul class="bullet-list">
+        <li><span class="blue-highlight">Electric field</span> → region around a point charged particle where all other charged particles experience electrical force</li>
+        <li>For a point charge \(q\) located at position \(r\), the electrostatic force on a test charge \(q_0\) is given by:</li>
+    </ul>
+
+    <div class="math-block">
+        \[
+ \vec{F}(r) = K \frac{|q q_0|}{r^2} \hat{r} \quad \text{(Equation 6.4)} 
+\]
+        Where \(q_0\) is a small <span class="orange-highlight">positive charge</span> used to test the presence of the electric field
+    </div>
+
+    <ul class="bullet-list">
+        <li>Electric field is a property of the <span class="blue-highlight">source charge</span> and does not depend on the test charge</li>
+        <li>Mathematically, the electric field for a point charge \(q\) is obtained from:</li>
+    </ul>
+
+    <div class="math-block">
+        \[
+ \vec{E} = \frac{\vec{F}}{q_0} = \frac{kq}{r^2} \hat{r} \quad \text{(Equation 6.5)} 
+\]
+    </div>
+
+    <h3>Direction of Electric Field</h3>
+    <ul class="bullet-list">
+        <li>Direction of the electric field vector → same as the direction of the electric force vector on a <span class="orange-highlight">positive test charge</span></li>
+        <li>A positive test charge is repelled by positive source charges and attracted to negative charges</li>
+        <li><span class="red-highlight">By convention:</span>
+            <ul class="compact-list" style="margin-top: 8px;">
+                <li>All electric fields point <span class="blue-highlight">away</span> from positive source charges</li>
+                <li>All electric fields point <span class="red-highlight">toward</span> negative source charges</li>
+            </ul>
+        </li>
+    </ul>
+
+    <div class="slide-title">Electric Fields due to Charge Distributions</div>
+    
+    <ul class="bullet-list">
+        <li>For a system of N discrete charges (\(q_1, q_2, q_3, \dots, q_N\)) with positions (\(r_1, r_2, r_3, \dots, r_N\)) → the total electric field at point P is calculated using the <span class="blue-highlight">superposition principle</span></li>
+    </ul>
+
+    <div class="math-block">
+        <strong>Total Electric Field:</strong><br>
+        \[
+ \vec{E} = k \sum_{i=1}^{N} \frac{q_i}{r_i^2} \hat{r}_i \quad \text{(Equation 6.5)} 
+\]
+    </div>
+
+    <h2>Example</h2>
+    <div class="callout">
+        <strong>Question:</strong> The electric field of an atom in an ionized helium atom, the most probable distance between the nucleus and the electron is \(r = 26.5 \times 10^{-12} \text{ m}\). What is the electric field due to the nucleus at the location of the electron?
+    </div>
+
+    <div class="math-block">
+        <strong>Solution:</strong><br>
+        The electric field is calculated by:<br>
+        \[
+ \vec{E} = k \frac{q}{r^2} \hat{r} 
+\]
+        
+        <strong>Step 1:</strong> Determine the charge \(q\)<br>
+        Here \(q = 2e = 2(1.6 \times 10^{-19} \text{ C})\) (since there are two protons)<br><br>
+        
+        <strong>Step 2:</strong> Substitute the given values<br>
+        \[
+ E = (9.0 \times 10^9) \frac{2(1.6 \times 10^{-19})}{(26.5 \times 10^{-12})^2} 
+\]
+        
+        <strong>Step 3:</strong> Solve for E<br>
+        \[
+ E = 4.1 \times 10^{12} \text{ N/C} 
+\]
+    </div>
+
+
+    <div class="slide-title">Electric Field Lines</div>
+    
+    <ul class="bullet-list">
+        <li>Electric field lines → <span class="blue-highlight">models</span> for representing electric field distribution over space around charged bodies</li>
+        <li>For a <span class="orange-highlight">positive source charge</span> → electric field points radially <span class="blue-highlight">outward</span> from the source charge</li>
+        <li>For a <span class="orange-highlight">negative source charge</span> → electric field points radially <span class="red-highlight">inward</span> toward the source charge</li>
+        <li>The magnitude of the field is indicated by the <span class="blue-highlight">field line density</span></li>
+        <li>Field vectors are everywhere tangent to the field lines</li>
+    </ul>
+
+    <div class="image-figure">
+        <img src="electric_field_lines.png" alt="Electric field line diagram of a positive point charge and a dipole" onerror="this.style.display='none'; this.nextElementSibling.style.display='inline-block';">
+        <div class="image-caption">Figure 6.2: (a) The electric field line diagram of a positive point charge. (b) The field line diagram of a dipole.</div>
+        <div class="image-placeholder-note" style="display:none;">[electric_field_lines.png]</div>
+    </div>
+</div>
+
+<div class="slide">
+    <div class="slide-footer">© All Rights Reserved | Qeleme Exams App</div>
+    
+    <div class="slide-title">6.2. Electric Potential</div>
+
+<h2> 6.2.1 Electric potential energy</h2>    
+    <ul class="bullet-list">
+        <li>The energy released in a lightning strike → excellent illustration of vast quantities of energy stored and released by an <span class="blue-highlight">electric potential difference</span></li>
+        <li>When a free positive charge \(q\) is accelerated by an electric field → it is given <span class="orange-highlight">kinetic energy</span></li>
+        <li>Analogous to an object accelerated by a gravitational field → charge moves down an electrical hill where its <span class="blue-highlight">electric potential energy</span> is converted into kinetic energy</li>
+        <li>Electrostatic (Coulomb) force is <span class="red-highlight">conservative</span> → work done is independent of the path taken (\(\Delta U_{elec} = -\Delta K\))</li>
+        <li>It is easier to work with potential energy associated with the force than to calculate work directly</li>
+    </ul>
+
+    <div class="image-figure">
+        <img src="electric_potential_energy.png" alt="Electrostatic force is conservative, work done is independent of path" onerror="this.style.display='none'; this.nextElementSibling.style.display='inline-block';">
+        <div class="image-caption">Figure 6.3: The electrostatic or Coulomb force is conservative, which means that the work done on q is independent of the path taken.</div>
+        <div class="image-placeholder-note" style="display:none;">[electric_potential_energy.png]</div>
+    </div>
+
+
+    <div class="slide-title">Calculating Electric Potential Energy</div>
+    
+    <ul class="bullet-list">
+        <li>Consider an electric charge \(+q\) fixed at the origin and another charge \(+Q\) moved toward \(q\) by an applied force \(\vec{F}\) that exactly balances the electric force \(\vec{F}_e\)</li>
+        <li>Work done by the applied force changes the <span class="blue-highlight">potential energy</span> of \(Q\)</li>
+        <li>Work done \(W_{12}\) as the charge moves from \(P_1\) to \(P_2\) is given by:</li>
+    </ul>
+
+    <div class="math-block">
+        \[
+ W_{12} = \vec{F}_e \cdot \vec{r} \quad \text{(Equation 6.6)} 
+\]
+        \[
+ W_{12} = F_e r \cos\theta \quad \text{(Equation 6.7)} 
+\]
+        Since force and displacement are parallel, \(\theta = 0\):<br>
+        \[
+ W_{12} = F_e r \quad \text{(Equation 6.8)} 
+\]
+    </div>
+
+    <ul class="bullet-list">
+        <li>The electric force between \(q\) and \(Q\) separated by distance \(r\) from Coulomb's law is:</li>
+    </ul>
+
+    <div class="math-block">
+        \[
+ F_e = \frac{1}{4\pi\epsilon_0} \frac{qQ}{r^2} \quad \text{(Equation 6.9)} 
+\]
+    </div>
+
+    <ul class="bullet-list">
+        <li>Substituting Eq 6.9 into Eq 6.8:</li>
+    </ul>
+
+    <div class="math-block">
+        \[
+ W_{12} = \left(\frac{1}{4\pi\epsilon_0} \frac{qQ}{r^2}\right)(r) 
+\]
+        \[
+ W_{12} = \frac{1}{4\pi\epsilon_0} \frac{qQ}{r} \quad \text{(Equation 6.10)} 
+\]
+    </div>
+
+    <ul class="bullet-list">
+        <li>This work done is exactly equivalent to the <span class="blue-highlight">potential energy</span> of the configuration of the two charges</li>
+        <li>Electrical potential energy of two charges \(q_1\) and \(q_2\) separated by distance \(r_{12}\) (assuming initial position at infinity):</li>
+    </ul>
+
+    <div class="math-block">
+        \[
+ U_{12} = \frac{1}{4\pi\epsilon_0} \frac{q_1 q_2}{r_{12}} \quad \text{(Equation 6.11)} 
+\]
+    </div>
+
+    <ul class="bullet-list">
+        <li>For systems with more than two charges (\(q_1, q_2, \dots, q_n\)), the total electric potential energy is:</li>
+    </ul>
+<div class="math-block">
+        \[
+ U = \sum_{i,j} \frac{1}{4\pi\epsilon_0} \left(\frac{q_i q_j}{r_{ij}}\right) \quad \text{(Equation 6.12)} 
+\]
+    </div>
+
+    <div class="callout">
+        <span class="red-highlight">Note:</span> The sign of the charges must not be ignored if the charges are negative.
+    </div>
+
+
+
+<h2>Example: Potential Energy of Multiple Charges</h2>
+<div class="callout">
+    <strong>Question:</strong> Find the electric potential energy in assembling four charges at the vertices of a square of side 1.0 cm, starting each charge from infinity.
+</div>
+
+<div class="image-figure">
+    <img src="square_charges.png" alt="Four charges at the vertices of a square" onerror="this.style.display='none'; this.nextElementSibling.style.display='inline-block';">
+    <div class="image-caption">Four charges placed at the corners of a square with side length 1.0 cm</div>
+    <div class="image-placeholder-note" style="display:none;">[square_charges.png]</div>
+</div>
+
+<div class="math-block">
+    <strong>Solution:</strong><br>
+    From the formula for the electric potential energy of a system of charges (summing over all unique pairs \(i < j\)):
+    \[
+ U = \frac{1}{4\pi\epsilon_0} \sum_{i < j} \frac{q_i q_j}{r_{ij}} 
+\]
+    
+    The side length is \(r = 1.0 \times 10^{-2} \text{ m}\). 
+    The diagonal distance between opposite corners is \(r\sqrt{2} = \sqrt{2} \times 10^{-2} \text{ m}\).
+    The charges (going counter-clockwise from top-left) are: \(q_1 = 5.0\ \mu\text{C}\), \(q_2 = 2.0\ \mu\text{C}\), \(q_3 = 3.0\ \mu\text{C}\), \(q_4 = 4.0\ \mu\text{C}\).
+
+    \[
+ U = \frac{1}{4\pi\epsilon_0} \left[ \frac{q_1 q_2}{r} + \frac{q_2 q_3}{r} + \frac{q_3 q_4}{r} + \frac{q_1 q_4}{r} + \frac{q_1 q_3}{r\sqrt{2}} + \frac{q_2 q_4}{r\sqrt{2}} \right] 
+\]
+    
+    Substitute the values (using \(k = 8.99 \times 10^9 \text{ N}\cdot\text{m}^2/\text{C}^2\)):
+    \[
+ U = (8.99 \times 10^9) \left[ \frac{(5 \times 10^{-6})(2 \times 10^{-6})}{10^{-2}} + \frac{(2 \times 10^{-6})(3 \times 10^{-6})}{10^{-2}} + \frac{(3 \times 10^{-6})(4 \times 10^{-6})}{10^{-2}} + \frac{(5 \times 10^{-6})(4 \times 10^{-6})}{10^{-2}} + \frac{(5 \times 10^{-6})(3 \times 10^{-6})}{\sqrt{2} \times 10^{-2}} + \frac{(2 \times 10^{-6})(4 \times 10^{-6})}{\sqrt{2} \times 10^{-2}} \right] 
+\]
+    
+    Factor out \(10^{-12}\) from the charges and divide by \(10^{-2}\) for the distances:
+    \[
+ U = (8.99 \times 10^9) \times 10^{-10} \left[ (5)(2) + (2)(3) + (3)(4) + (5)(4) + \frac{(5)(3)}{\sqrt{2}} + \frac{(2)(4)}{\sqrt{2}} \right] 
+\]
+    
+    \[
+ U = (0.899) \left[ 10 + 6 + 12 + 20 + \frac{15}{1.414} + \frac{8}{1.414} \right] 
+\]
+    
+    \[
+ U = (0.899) \left[ 48 + 10.61 + 5.66 \right] 
+\]
+    
+    \[
+ U = (0.899) [ 64.27 ] 
+\]
+
+    <strong>Result:</strong><br>
+    \[
+ U \approx 57.8 \text{ J} 
+\]
+    <em>(Note: Using \(k = 8.988 \times 10^9\) or \(k = 9.0 \times 10^9\) yields the same result of \(57.8 \text{ J}\) to three significant figures.)</em>
+</div>
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+<ul class="bullet-list">
+    <li><span class="blue-highlight">Superposition principle</span> holds for electric potential energy → the potential energy of a system of multiple charges is the sum of the potential energies of the individual pairs</li>
+</ul>
+
+    <h2>Definition: Electric Potential</h2>
+    <ul class="bullet-list">
+        <li>Electric potential → <span class="orange-highlight">electric potential energy per unit charge</span></li>
+    </ul>
+
+    <div class="math-block">
+        \[
+ V = \frac{U}{q} \quad \text{(Equation 6.13)} 
+\]
+    </div>
+
+    <ul class="bullet-list">
+        <li>Since \(U\) is proportional to \(q\) → the dependence on \(q\) cancels. Thus, <span class="blue-highlight">\(V\) does not depend on \(q\)</span></li>
+        <li>The change in potential energy \(U\) is crucial → we focus on the difference in potential or <span class="orange-highlight">potential difference</span> \(V\) between two points</li>
+    </ul>
+
+    <div class="math-block">
+        \[
+ V = V_B - V_A = \frac{U}{q} \quad \text{(Equation 6.14)} 
+\]
+    </div>
+
+    <h3>Electric Potential Difference</h3>
+    <ul class="bullet-list">
+        <li>Difference in electric potential between points A and B (\(V_A - V_B\)) → change in potential energy of a charge \(q\) moved from A to B divided by the charge</li>
+        <li>Units → <span class="blue-highlight">joules per coulomb (J/C)</span>, given the name <span class="orange-highlight">volt (V)</span> after Alessandro Volta</li>
+        <li>"Voltage" → common name for electric potential difference</li>
+        <li>The point chosen to be zero volts is arbitrary (similar to sea level for gravitational potential energy)</li>
+    </ul>
+
+    <h2>Potential Difference and Electrical Potential Energy</h2>
+    <ul class="bullet-list">
+        <li>Voltage is <span class="red-highlight">not</span> the same as energy → voltage is energy <span class="blue-highlight">per unit charge</span></li>
+        <li>Two batteries can have the same voltage but store different amounts of energy because \(U = qV\)</li>
+    </ul>
+
+    <div class="callout">
+        <strong>Example:</strong> A 12.0-V motorcycle battery moves 5000 C of charge, and a 12.0-V car battery moves 60,000 C. How much energy does each deliver?
+    </div>
+
+    <div class="math-block">
+        <strong>Solution:</strong><br>
+        Rearrange the potential formula: \(V = \frac{U}{q} \rightarrow U = qV\)<br><br>
+        
+        <strong>Motorcycle Battery:</strong><br>
+        \[
+ U_1 = q_1 V = (12 \text{ V})(5000 \text{ C}) = 60000 \text{ J} 
+\]
+        
+        <strong>Car Battery:</strong><br>
+        \[
+ U_2 = q_2 V = (12 \text{ V})(60000 \text{ C}) = 720000 \text{ J} = 0.72 \text{ MJ} 
+\]
+    </div>
+</div>
+
+
+
+
+
+
+
+
+<div class="slide">
+    <div class="slide-footer">© All Rights Reserved | Qeleme Exams App</div>
+    
+    <div class="slide-title">6.3 Current, Resistance and Ohm's Law</div>
+    <div class="subhead"> </div>
+
+    <ul class="bullet-list">
+        <li><span class="blue-highlight">Electric current</span> → the rate of flow of charge through a material</li>
+        <li><span class="blue-highlight">Resistance</span> → measure of how much a material impedes the flow of charge</li>
+        <li>Resistance depends on temperature; generally, good conductors (copper, gold, silver) have <span class="orange-highlight">very low resistance</span></li>
+        <li>Current depends on the <span class="orange-highlight">voltage applied</span> and the <span class="orange-highlight">state of the material</span></li>
+        <li>In a conductor, charges reach a constant velocity called <span class="red-highlight">drift velocity</span> as they lose kinetic energy to the material (analogous to terminal velocity)</li>
+    </ul>
+
+    <h2>Calculating Current</h2>
+    <ul class="bullet-list">
+        <li>Average current \(I\) → rate at which charge flows through a given cross-sectional area</li>
+    </ul>
+
+    <div class="math-block">
+        \[
+ I = \frac{\Delta Q}{\Delta t} \quad \text{(Equation 6.15)} 
+\]
+        Where \(\Delta Q\) is the amount of charge passing through in time \(\Delta t\).
+    </div>
+
+    <ul class="bullet-list">
+        <li>SI unit for current → <span class="blue-highlight">ampere (A)</span>, defined as one coulomb of charge passing through an area per second:</li>
+    </ul>
+
+    <div class="math-block">
+        \[
+ 1 \text{ A} = \frac{1 \text{ C}}{1 \text{ s}} = 6.25 \times 10^{18} \text{ electrons/second} 
+\]
+    </div>
+
+    <div class="image-figure">
+        <img src="current_flow_conductor.png" alt="Current flow in a conductor" onerror="this.style.display='none'; this.nextElementSibling.style.display='inline-block';">
+        <div class="image-caption">Figure 6.4: Current flow in a conductor</div>
+        <div class="image-placeholder-note" style="display:none;">[current_flow_conductor.png]</div>
+    </div>
+
+    <h2>Example</h2>
+    <div class="callout">
+        <strong>Question:</strong> What is the average current involved when a truck battery sets in motion 720 C of charge in 4.00 s while starting an engine?
+    </div>
+
+    <div class="math-block">
+        <strong>Solution:</strong><br>
+        Enter the given values for charge and time into the definition of current:<br>
+        \[
+ I = \frac{Q}{t} 
+\]
+        \[
+ I = \frac{720 \text{ C}}{4 \text{ s}} = 180 \text{ C/s} = 180 \text{ A} 
+\]
+    </div>
+
+    <h2>Voltage Sources and Resistivity</h2>
+    <ul class="bullet-list">
+        <li>Devices like batteries and generators → maintain a current by creating a potential difference, referred to as <span class="blue-highlight">voltage sources</span></li>
+        <li>When connected to a conductor, a voltage source applies a potential difference \(V\), creating an <span class="orange-highlight">electric field</span></li>
+        <li>The electric field exerts a force on free charges → causing <span class="blue-highlight">current</span></li>
+        <li><span class="red-highlight">Resistivity</span> → measure of how much a material resists the flow of charges (analogous to friction between two materials)</li>
+    </ul>
+</div>
+
+
+
+
+
+
+
+
+
+
+<div class="slide">
+    <div class="slide-footer">© All Rights Reserved | Qeleme Exams App</div>
+    
+    <div class="slide-title">Resistivity</div>
+    
+    <ul class="bullet-list">
+        <li>Voltage applied to a conductor → creates an electric field \(\mathbf{E}\) → charges feel a force</li>
+        <li>Current density \(\mathbf{J}\) depends on the electric field and material properties</li>
+        <li>In some materials (like metals at a given temperature) → \(\mathbf{J}\) is proportional to \(\mathbf{E}\)</li>
+    </ul>
+
+    <div class="math-block">
+        \[
+ \mathbf{J} = \sigma \mathbf{E} \quad \text{(Equation 6.16)} 
+\]
+        Where \(\sigma\) → <span class="blue-highlight">electrical conductivity</span> (measure of a material's ability to conduct electricity)
+    </div>
+
+    <ul class="bullet-list">
+        <li>Conductors have <span class="blue-highlight">higher</span> conductivity than insulators</li>
+        <li>Unit of \(\sigma\) → \(\frac{A}{V \cdot m}\). Defined as the <span class="orange-highlight">ohm</span> (Greek symbol \(\Omega\)) where \(1 \Omega = 1 \text{ V/A}\)</li>
+    </ul>
+
+    <ul class="bullet-list">
+        <li><span class="blue-highlight">Resistivity (\(\rho\))}</span> → intrinsic property measuring how strongly a material opposes current flow</li>
+        <li>Resistivity is the <span class="red-highlight">reciprocal</span> of electrical conductivity</li>
+    </ul>
+
+    <div class="math-block">
+        \[
+ \rho = \frac{\mathbf{E}}{\mathbf{J}} \quad \text{(Equation 6.17)} 
+\]
+        Unit of resistivity in SI → <span class="orange-highlight">ohm-meter (\(\Omega \cdot m\))</span>
+    </div>
+
+    <ul class="bullet-list">
+        <li>Greater resistivity → larger electric field needed to produce a given current density</li>
+        <li>Lower resistivity → larger current density produced by a given electric field</li>
+        <li>Good conductors → high conductivity and low resistivity</li>
+        <li>Good insulators → low conductivity and high resistivity</li>
+    </ul>
+
+    <h2>Ohm's Law</h2>
+    <ul class="bullet-list">
+        <li>States that the voltage applied across the end points of a conductor is proportional to the flow of electric current</li>
+    </ul>
+
+    <div class="math-block">
+        \[
+ V \propto I \rightarrow \frac{V}{I} = \text{Constant} = \text{Resistance } (R) \quad \text{(Equation 6.18)} 
+\]
+    </div>
+</div>
+<div class="slide">
+    <div class="slide-footer">© All Rights Reserved | Qeleme Exams App</div>
+    
+    <div class="slide-title">6.4. Electrical Energy and Power</div>
+    <div class="subhead">Energy Conversion and Power in Circuits</div>
+    
+    <ul class="bullet-list">
+        <li>In an electric circuit → electrical energy is continuously converted into other forms of energy</li>
+        <li>The electric field supplied by the voltage source accelerates free electrons → increasing their kinetic energy for a short time</li>
+        <li><span class="blue-highlight">Power</span> → rate at which work is done or energy is transferred (measured in watts)</li>
+        <li>Electric field exists between two potentials → points from higher potential to lower potential</li>
+        <li>Electric potential → potential energy per charge (\(V = U/q\))</li>
+        <li>Charges (\(\Delta Q\)) lose potential energy when moving through a potential difference</li>
+    </ul>
+
+    <ul class="bullet-list">
+        <li>If the conductor has a length \(l\) → the electric field \(E\) is given by:</li>
+    </ul>
+
+    <div class="math-block">
+        \[
+ E = \frac{V_2 - V_1}{l} = \frac{V}{l} \quad \text{(Equation 6.19)} 
+\]
+    </div>
+
+    <ul class="bullet-list">
+        <li>Then the work \(W\) is:</li>
+    </ul>
+
+    <div class="math-block">
+        \[
+ W = Fl = (QE)l = Q\left(\frac{V}{l}\right)l = QV = U \quad \text{(Equation 6.20)} 
+\]
+    </div>
+
+    <ul class="bullet-list">
+        <li>Hence, the power \(P\) is:</li>
+    </ul>
+
+    <div class="math-block">
+        \[
+ P = \frac{U}{t} = \frac{QV}{t} = \frac{Q}{t}V = IV = I^2R = \frac{V^2}{R} \quad \text{(Equation 6.21)} 
+\]
+        <span class="orange-highlight">Note:</span> Using Ohm's law (\(V=IR\)) to substitute into the equation.
+    </div>
+</div>
+
+
+
+
+
+
+
+<div class="slide">
+    <div class="slide-footer">© All Rights Reserved | Qeleme Exams App</div>
+    
+    <div class="slide-title">6.5  Equivalent Resistance and Kirchhoff's Rule</div>
+    <div class="subhead"> </div>
+
+    <ul class="bullet-list">
+        <li>Several resistors connected to a battery → current depends on the <span class="blue-highlight">equivalent resistance</span> of the circuit</li>
+        <li>Equivalent resistance depends on individual values and how they are connected</li>
+        <li>Simplest combinations of resistors → <span class="orange-highlight">series</span> and <span class="orange-highlight">parallel</span> connections</li>
+        <li><span class="blue-highlight">Series circuit</span> → output current of the first resistor flows into the input of the second resistor → current is the <span class="red-highlight">same</span> in each resistor</li>
+        <li><span class="blue-highlight">Parallel circuit</span> → all resistor leads on one side are connected together, and all leads on the other side are connected together → each resistor has the <span class="red-highlight">same potential drop</span> across it, but currents may differ. The sum of individual currents equals the total current flowing into the parallel connection</li>
+    </ul>
+
+    <div class="image-figure">
+        <img src="resistors_series_parallel.png" alt="Four resistors connected in series and parallel" onerror="this.style.display='none'; this.nextElementSibling.style.display='inline-block';">
+        <div class="image-caption">Figure 6.5: Four resistors connected in series (a) and parallel (b)</div>
+        <div class="image-placeholder-note" style="display:none;">[resistors_series_parallel.png]</div>
+    </div>
+
+    <h3>Resistors in Series</h3>
+    <ul class="bullet-list">
+        <li>If \(N\) resistors are connected in series → the equivalent resistance is:</li>
+    </ul>
+    <div class="math-block">
+        \[
+ R_{eq} = R_1 + R_2 + R_3 + \dots + R_N = \sum_{i=1}^N R_i \quad \text{(Equation 6.22)} 
+\]
+    </div>
+
+    <h3>Resistors in Parallel</h3>
+    <ul class="bullet-list">
+        <li>For any number of \(N\) resistors → the equivalent resistance \(R_{eq}\) of a parallel connection is related to individual resistances by:</li>
+    </ul>
+    <div class="math-block">
+        \[
+ \frac{1}{R_{eq}} = \frac{1}{R_1} + \frac{1}{R_2} + \frac{1}{R_3} + \dots + \frac{1}{R_N} = \sum_{i=1}^N \left(\frac{1}{R_i}\right) \quad \text{(Equation 6.23)} 
+\]
+    </div>
+
+    <h2>Kirchhoff's Circuit Rule</h2>
+    <ul class="bullet-list">
+        <li>Kirchhoff's Circuit Laws → solve complex circuit problems by defining basic network laws for voltages and currents</li>
+    </ul>
+
+    <h3>1. Kirchhoff's First Rule (Junction Rule)</h3>
+    <ul class="bullet-list">
+        <li>States that the <span class="blue-highlight">total current or charge entering a junction</span> or node is exactly equal to the <span class="orange-highlight">charge leaving</span> the node</li>
+        <li>No charge is lost within the node → algebraic sum of ALL currents entering and leaving a node must equal zero</li>
+        <li>\(I_{entering} + I_{leaving} = 0\) → known as the <span class="red-highlight">Conservation of Charge</span></li>
+        <li>Applies to a junction (connection of three or more wires)</li>
+        <li>Whatever charge flows into the junction must flow out</li>
+    </ul>
+
+    <div class="math-block">
+        <strong>Formula:</strong><br>
+        \[
+ \sum I_{in} = \sum I_{out} \quad \text{(Equation 6.24)} 
+\]
+    </div>
+
+    <div class="image-figure">
+        <img src="kirchhoff_junction.png" alt="Currents entering a junction and exiting a junction" onerror="this.style.display='none'; this.nextElementSibling.style.display='inline-block';">
+        <div class="image-caption">Figure 6.6: Currents entering a junction and exiting a junction</div>
+        <div class="image-placeholder-note" style="display:none;">[kirchhoff_junction.png]</div>
+    </div>
+
+
+    <div class="callout">
+        <strong>Question:</strong> Find the currents flowing around the following circuit using Kirchhoff's Current Law only.
+    </div>
+
+    <div class="image-figure">
+        <img src="kirchhoff_current_circuit.png" alt="Circuit with a 12V supply and three resistors" onerror="this.style.display='none'; this.nextElementSibling.style.display='inline-block';">
+        <div class="image-caption">Circuit diagram for Kirchhoff's Current Law example</div>
+        <div class="image-placeholder-note" style="display:none;">[kirchhoff_current_circuit.png]</div>
+    </div>
+
+    <ul class="bullet-list">
+        <li>The circuit has 2 branches, 3 nodes (B, C, D) and 2 independent loops</li>
+        <li>The \(I_1 \cdot R\) voltage drops around the two loops are:
+            <ul class="compact-list" style="margin-top: 8px;">
+                <li>Loop ABC → \(12 = 4I_1 + 6I_2\)</li>
+                <li>Loop ABD → \(12 = 4I_1 + 12I_3\)</li>
+            </ul>
+        </li>
+        <li>At node B → \(I_1 = I_2 + I_3\)</li>
+    </ul>
+
+    <div class="math-block">
+        <strong>Substitute \(I_1\) into both loop equations:</strong><br><br>
+        <strong>Loop ABC:</strong><br>
+        \[
+ 12 = 4(I_2 + I_3) + 6I_2 
+\]
+        \[
+ 12 = 10I_2 + 4I_3 \quad \text{(Equation No 1)} 
+\]
+        <br>
+        <strong>Loop ABD:</strong><br>
+        \[
+ 12 = 4(I_2 + I_3) + 12I_3 
+\]
+        \[
+ 12 = 4I_2 + 16I_3 \quad \text{(Equation No 2)} 
+\]
+    </div>
+
+    <div class="math-block">
+        <strong>Solving Simultaneous Equations:</strong><br>
+        Multiply Eq No 1 by 4:<br>
+        \[
+ 48 = 40I_2 + 16I_3 
+\]
+        Subtract Eq No 2 from this new equation:<br>
+        \[
+ (48 - 12) = (40I_2 + 16I_3) - (4I_2 + 16I_3) 
+\]
+        \[
+ 36 = 36I_2 \rightarrow I_2 = 1.0 \text{ A} 
+\]
+        <br>
+        Substitute \(I_2\) into Eq No 1:<br>
+        \[
+ 12 = 10(1.0) + 4I_3 
+\]
+        \[
+ 2 = 4I_3 \rightarrow I_3 = 0.5 \text{ A} 
+\]
+        <br>
+        Using the junction rule at node B:<br>
+        \[
+ I_1 = I_2 + I_3 = 1.0 + 0.5 = 1.5 \text{ A} 
+\]
+    </div>
+
+    <ul class="bullet-list">
+        <li>Supply current flowing through resistor \(R_1\) is <span class="blue-highlight">\(1.5 \text{ A}\)</span></li>
+        <li>\(I_1 = 1.5 \text{ A}\), \(I_2 = 1.0 \text{ A}\), \(I_3 = 0.5 \text{ A}\)</li>
+        <li>This method shows how to solve complex circuits when Ohm's Law alone is insufficient</li>
+    </ul>
+
+
+    <h3>Kirchhoff's Second Rule (Loop Rule)</h3>
+    
+    <ul class="bullet-list">
+        <li>States that in any closed loop network → the total voltage around the loop is equal to the sum of all the voltage drops within the same loop, which is also equal to <span class="blue-highlight">zero</span></li>
+        <li>Algebraic sum of all voltages within the loop must equal zero → known as the <span class="orange-highlight">Conservation of Energy</span></li>
+    </ul>
+
+    <div class="math-block">
+        <strong>Formula:</strong><br>
+        \[
+ \sum V = 0 \quad \text{(Equation 6.25)} 
+\]
+    </div>
+
+    <div class="image-figure">
+        <img src="kirchhoff_loop_circuit.png" alt="Kirchhoff's loop consisting of two resistors and a voltage source" onerror="this.style.display='none'; this.nextElementSibling.style.display='inline-block';">
+        <div class="image-caption">Figure 6.7: Kirchhoff's loop consisting of two resistors and a voltage source</div>
+        <div class="image-placeholder-note" style="display:none;">[kirchhoff_loop_circuit.png]</div>
+    </div>
+
+    <ul class="bullet-list">
+        <li>For two resistors (\(R_1\) and \(R_2\)) wired together in series → same current \(I\) flows through both</li>
+        <li>Voltage drop across \(R_1\) → \(V_1 = IR_1\)</li>
+        <li>Voltage drop across \(R_2\) → \(V_2 = IR_2\)</li>
+    </ul>
+
+    <div class="math-block">
+        <strong>Applying Kirchhoff's Voltage Law (KVL):</strong><br>
+        \[
+ V_s + (-IR_1) + (-IR_2) = 0 
+\]
+        \[
+ V_s = IR_1 + IR_2 
+\]
+        \[
+ V_s = I(R_1 + R_2) 
+\]
+        \[
+ V_s = IR_T 
+\]
+        Where \(R_T = R_1 + R_2\)<br><br>
+        
+        <strong>Finding Voltage Drops:</strong><br>
+        \[
+ I = \frac{V_s}{R_T} = \frac{V_s}{R_1 + R_2} 
+\]
+        \[
+ V_{R1} = IR_1 = \left(\frac{V_s}{R_1 + R_2}\right)R_1 
+\]
+        \[
+ V_{R2} = IR_2 = \left(\frac{V_s}{R_1 + R_2}\right)R_2 
+\]
+    </div>
+
+    <ul class="bullet-list">
+        <li>Applying the Loop Rule to a single closed loop produces the formula for the <span class="blue-highlight">equivalent or total resistance</span> in a series circuit</li>
+    </ul>
+
+
+    <div class="callout">
+        <strong>Question:</strong> Three resistors of values \(10\Omega\), \(20\Omega\), and \(30\Omega\) respectively are connected in series across a 12-volt battery supply. Calculate: <br>
+        a) the total resistance <br>
+        b) the circuit current <br>
+        c) the current through each resistor <br>
+        d) the voltage drop across each resistor <br>
+        e) verify that Kirchhoff's Voltage Law (KVL) holds true.
+    </div>
+
+    <h3>a) Total Resistance (\(R_T\))</h3>
+    <div class="math-block">
+        \[
+ R_T = R_1 + R_2 + R_3 = 10\Omega + 20\Omega + 30\Omega = 60\Omega 
+\]
+        <span class="blue-highlight">The total circuit resistance \(R_T\) is equal to \(60\Omega\).</span>
+    </div>
+
+    <h3>b) Circuit Current (I)</h3>
+    <div class="math-block">
+        \[
+ I = \frac{V_S}{R_T} = \frac{12}{60} = 0.2 \text{ A} 
+\]
+        <span class="blue-highlight">The total circuit current I is equal to 0.2 amperes or 200mA.</span>
+    </div>
+
+    <h3>c) Current through Each Resistor</h3>
+    <ul class="bullet-list">
+        <li>The resistors are wired together in series → they are part of the same loop → they experience the <span class="orange-highlight">same amount of current</span></li>
+    </ul>
+    <div class="math-block">
+        \[
+ I_{R1} = I_{R2} = I_{R3} = I_{Series} = 0.2 \text{ amperes} 
+\]
+    </div>
+
+    <h3>d) Voltage Drop across Each Resistor</h3>
+    <div class="math-block">
+        \[
+ V_{R1} = I \times R_1 = 0.2 \times 10 = 2 \text{ volts} 
+\]
+        \[
+ V_{R2} = I \times R_2 = 0.2 \times 20 = 4 \text{ volts} 
+\]
+        \[
+ V_{R3} = I \times R_3 = 0.2 \times 30 = 6 \text{ volts} 
+\]
+    </div>
+
+    <h3>e) Verify Kirchhoff's Voltage Law</h3>
+    <ul class="bullet-list">
+        <li>Applying KVL around the closed loop:</li>
+    </ul>
+    <div class="math-block">
+        \[
+ V_S + (-IR_1) + (-IR_2) + (-IR_3) = 0 
+\]
+        \[
+ 12 + (-0.2 \times 10) + (-0.2 \times 20) + (-0.2 \times 30) = 0 
+\]
+        \[
+ 12 + (-2) + (-4) + (-6) = 0 
+\]
+        \[
+ 12 - 2 - 4 - 6 = 0 
+\]
+    </div>
+    <ul class="bullet-list">
+        <li>Thus, Kirchhoff's voltage law <span class="blue-highlight">holds true</span> as the individual voltage drops around the closed loop add up to the total.</li>
+    </ul>
+</div>
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+<div class="slide">
+    <div class="slide-footer">© All Rights Reserved | Qeleme Exams App</div>
+    
+    <div class="slide-title">6.6 Magnetic Field and Magnetic Flux</div>
+    <div class="subhead">Unveiling the Invisible Forces of Moving Charges</div>
+
+    <ul class="bullet-list">
+        <li>Electrostatic forces and fields → caused by electric charges at rest</li>
+        <li>When an electric charge moves → it generates other forces and fields → commonly called <span class="blue-highlight">magnetism</span></li>
+        <li>Magnetism plays important roles in modern life (e.g., electronic tablets, industrial electromagnets)</li>
+        <li>There are no isolated magnetic charges → attraction and repulsion of magnets is based on a <span class="orange-highlight">field</span></li>
+    </ul>
+
+    <h2>Definition: Magnetic Field</h2>
+    <ul class="bullet-list">
+        <li>A magnetic field is defined by the force that a charged particle experiences moving in this field</li>
+        <li>Magnitude of this force is proportional to the charge \(q\), the speed \(v\), and the magnitude of the applied magnetic field</li>
+        <li>Direction of this force is <span class="blue-highlight">perpendicular to both</span> the direction of the moving charged particle and the direction of the applied magnetic field</li>
+    </ul>
+
+    <div class="math-block">
+        <strong>Magnetic Force Equation:</strong><br>
+        \[
+ \vec{F} = q\vec{v} \times \vec{B} \quad \text{(Equation 6.26)} 
+\]
+        <br>
+        <strong>Magnitude of Force:</strong><br>
+        \[
+ F = qvB\sin\theta \quad \text{(Equation 6.27)} 
+\]
+        Where \(\theta\) is the angle between the velocity and the magnetic field.
+    </div>
+
+    <h3>Units of Magnetic Field</h3>
+    <ul class="bullet-list">
+        <li>SI unit for magnetic field strength \(B\) → <span class="blue-highlight">tesla (T)</span></li>
+        <li>A smaller unit → <span class="orange-highlight">gauss (G)</span>, where \(1 \text{ G} = 1 \times 10^{-4} \text{ T}\)</li>
+        <li>Strongest permanent magnets → near \(2 \text{ T}\)</li>
+        <li>Superconducting electromagnets → may attain \(10 \text{ T}\) or more</li>
+        <li>Earth's magnetic field on its surface → about \(0.5 \text{ G}\)</li>
+        <li>Direction of the magnetic force is perpendicular to the plane formed by \(\vec{v}\) and \(\vec{B}\) → determined by the <span class="red-highlight">right-hand rule-1 (RHR-1)</span></li>
+    </ul>
+</div>
+
+<div class="slide">
+    <div class="slide-footer">© All Rights Reserved | Qeleme Exams App</div>
+    
+    <div class="slide-title">Right-Hand Rule and Magnetic Field Lines</div>
+    <div class="subhead">Visualizing the Invisible: Direction and Density</div>
+    
+    <ul class="bullet-list">
+        <li><span class="blue-highlight">Right-Hand Rule-1 (RHR-1):</span> Orient your right hand so that your fingers curl in the plane defined by the velocity and magnetic field vectors → sweep from velocity toward magnetic field with fingers through the smallest possible angle → thumb points in the direction of the magnetic force</li>
+        <li>If the charge is negative → reverse the direction found by these steps</li>
+    </ul>
+
+    <div class="image-figure">
+        <img src="right_hand_rule.png" alt="The right hand rule" onerror="this.style.display='none'; this.nextElementSibling.style.display='inline-block';">
+        <div class="image-caption">Figure 6.8: The right hand rule</div>
+        <div class="image-placeholder-note" style="display:none;">[right_hand_rule.png]</div>
+    </div>
+
+    <h2>Magnetic Field Lines</h2>
+    <ul class="bullet-list">
+        <li>Magnetic fields are represented by magnetic field lines → useful in visualizing the strength and direction</li>
+        <li>Field lines emerge from the <span class="red-highlight">north pole (N)</span>, loop around to the <span class="blue-highlight">south pole (S)</span>, and continue through the bar magnet back to the north pole</li>
+        <li>The direction of the magnetic field is <span class="orange-highlight">tangent</span> to the field line at any point in space</li>
+        <li>A small compass will point in the direction of the field line</li>
+        <li>Strength of the field is proportional to the <span class="orange-highlight">closeness of the lines</span> (area density)</li>
+        <li>Magnetic field lines can <span class="red-highlight">never cross</span> → the field is unique at any point in space</li>
+        <li>Field lines are <span class="blue-highlight">continuous, forming closed loops</span> without a beginning or end</li>
+        <li>Directed from the north pole to the south pole</li>
+        <li>North and south poles cannot be separated → isolated magnetic charges (magnetic monopoles) do not exist</li>
+    </ul>
+
+    <div class="image-figure">
+        <img src="magnetic_field_lines.png" alt="Magnetic field lines of a bar magnet, unlike poles, and like poles" onerror="this.style.display='none'; this.nextElementSibling.style.display='inline-block';">
+        <div class="image-caption">Figure 6.9: Magnetic field lines of a bar magnet (a), Magnetic field lines of unlike poles (b), Magnetic field lines of like poles (c)</div>
+        <div class="image-placeholder-note" style="display:none;">[magnetic_field_lines.png]</div>
+    </div>
+</div>
+
+
+
+
+
+
+
+
+<div class="slide">
+    <div class="slide-footer">© All Rights Reserved | Qeleme Exams App</div>
+    
+    <div class="slide-title">Magnetic Flux</div>
+    
+    <ul class="bullet-list">
+        <li>To calculate the size of the induced emf → need the concept of <span class="blue-highlight">magnetic flux</span></li>
+        <li>Symbol for magnetic flux → \(\Phi\) (pronounced "sigh")</li>
+        <li>Unit of magnetic flux → <span class="orange-highlight">Weber (Wb)</span></li>
+        <li>Consider an area \(A\) in a <span class="blue-highlight">uniform magnetic field</span></li>
+        <li>When magnetic force lines are perpendicular to this area → total magnetic flux (\(\Phi\)) is the product of \(B\) and \(A\)</li>
+    </ul>
+
+    <div class="math-block">
+        <strong>Magnetic Flux Equation:</strong><br>
+        \[
+ \Phi = BA 
+\]
+    </div>
+
+    <div class="image-figure">
+        <img src="magnetic_flux_loop.png" alt="Magnetic flux through a loop of area A" onerror="this.style.display='none'; this.nextElementSibling.style.display='inline-block';">
+        <div class="image-caption">Figure 6.10: Magnetic flux through a loop of area A</div>
+        <div class="image-placeholder-note" style="display:none;">[magnetic_flux_loop.png]</div>
+    </div>
+
+    <ul class="bullet-list">
+        <li>Magnetic flux (\(\Phi\)) → visualised as the <span class="orange-highlight">number of magnetic field lines</span> passing through a given area</li>
+        <li>Number of magnetic field lines per unit area (i.e., \(B\)) → referred to as <span class="red-highlight">magnetic flux density</span></li>
+    </ul>
+</div>
+
+
+
+
+
+
+
+
+
+
+
+<div class="slide">
+    <div class="slide-footer">© All Rights Reserved | Qeleme Exams App</div>
+    
+    <div class="slide-title">6.7 Electromagnetic Induction</div>
+    <div class="subhead">Faraday's Law and Lenz's Law</div>
+
+    <ul class="bullet-list">
+        <li>Experiments by <span class="blue-highlight">Michael Faraday (1831)</span> → an electromotive force (emf) is induced when the magnetic field in a coil is changed (e.g., pushing a bar magnet into or out of the coil)</li>
+        <li><span class="orange-highlight">Relative motion</span> is what matters → same results are produced if the coil is moved rather than the magnet</li>
+        <li>Emf is only present during motion → faster motion produces a greater emf; stationary magnet means zero emf</li>
+        <li><span class="blue-highlight">Electromagnetic induction</span> → emf induced in a coil due to a changing magnetic flux</li>
+    </ul>
+
+    <h2>Laws of Electromagnetic Induction</h2>
+    <ul class="bullet-list">
+        <li><span class="blue-highlight">Faraday's Law:</span> The size of the induced emf is proportional to the rate of change of magnetic flux</li>
+        <li><span class="orange-highlight">Lenz's Law:</span> The direction of the induced emf is always such as to oppose the change producing it</li>
+    </ul>
+
+    <div class="math-block">
+        <strong>Calculating Induced emf:</strong><br>
+        \[
+ \text{Induced emf} = -N \frac{\Delta\Phi}{\Delta t} \quad \text{(Equation 6.28)} 
+\]
+        Where \(N\) is the number of turns (proportional constant) and the <span class="red-highlight">minus sign</span> refers to Lenz's Law.
+    </div>
+
+
+
+
+
+ <h2>Example</h2>
+<div class="callout">
+    <strong>Question:</strong> A square coil has sides \(l = 0.2\text{ m}\) and is tightly wound with \(N = 200\) turns of wire. The resistance is \(R = 5.0\ \Omega\). The coil is placed in a spatially uniform magnetic field perpendicular to the face of the coil, whose magnitude is decreasing at a rate \(\frac{\Delta B}{\Delta t} = -0.04\text{ T/s}\). <br>
+    (a) What is the magnitude of the emf induced in the coil? <br>
+    (b) What is the magnitude of the current circulating through the coil?
+</div>
+
+<div class="image-figure">
+    <img src="square_coil_magnetic_field.png" alt="A square coil with N turns of wire with uniform magnetic field B directed in the downward direction" onerror="this.style.display='none'; this.nextElementSibling.style.display='inline-block';">
+    <div class="image-caption">Square coil with N turns of wire in a uniform magnetic field B</div>
+    <div class="image-placeholder-note" style="display:none;">[square_coil_magnetic_field.png]</div>
+</div>
+
+<div class="math-block">
+    <strong>Solution (a):</strong><br>
+    The magnetic flux through one turn of the square loop is<br>
+    \[
+    \Phi = \vec{B}\cdot\vec{A} = B\,l^2
+    \]
+    The area of the square coil is<br>
+    \[
+    A = l^2 = (0.2\text{ m})^2 = 0.04\text{ m}^2
+    \]
+    Faraday's law gives the magnitude of the induced emf:<br>
+    \[
+    \varepsilon = N\left|\frac{\Delta\Phi}{\Delta t}\right|
+    = N A \left|\frac{\Delta B}{\Delta t}\right|
+    \]
+    \[
+    \varepsilon = (200)(0.04\text{ m}^2)(0.04\text{ T/s})
+    \]
+    \[
+    \varepsilon = 0.32\text{ V}
+    \]
+    <br>
+    <strong>Solution (b):</strong><br>
+    The current can be calculated from Ohm's law (\(\varepsilon = IR\)):<br>
+    \[
+    I = \frac{\varepsilon}{R} = \frac{0.32\text{ V}}{5.0\ \Omega}
+    \]
+    \[
+    I = 0.064\text{ A} = 64\text{ mA}
+    \]
+</div>
+	
+	
+</div>
+
+
+
+
+
+
+
+
+
+
+
+<div class="slide">
+    <div class="slide-footer">© All Rights Reserved | Qeleme Exams App</div>
+    
+    <div class="slide-title">6.8 Insulators, Conductors and Semiconductors</div>
+    <div class="subhead">Classification and Energy Band Theory</div>
+
+    <ul class="bullet-list">
+        <li><span class="blue-highlight">Electronics</span> → branch of physics and technology concerned with the design of circuits using transistors and microchips, and with the behavior of electrons in semiconductors, conductors, vacuum, or gas</li>
+        <li>Initially, vacuum tubes were used for signal generation and amplification → replaced completely by semiconductor devices like diodes and transistors</li>
+        <li>Materials are classified as <span class="orange-highlight">conductors, insulators, and semiconductors</span> according to their electrical conductivity</li>
+        <li>Classification is based on the available number of <span class="blue-highlight">free electrons</span> within the materials, or by the <span class="red-highlight">band gap (forbidden energy gap)</span> theory</li>
+    </ul>
+
+    <h2>A. Energy Band in Solids</h2>
+    <ul class="bullet-list">
+        <li>During solid formation → outermost energy levels of atoms overlap to form a continuous <span class="blue-highlight">band of energy</span></li>
+        <li><span class="orange-highlight">Valence electrons</span> → outermost electrons of an atom</li>
+        <li><span class="blue-highlight">Valence band (V.B)</span> → energy band occupied by valence electrons; can be partially or completely filled but never empty</li>
+        <li><span class="blue-highlight">Conduction band (C.B)</span> → next higher permitted band above the valence band; can be empty or partially filled, but never completely filled</li>
+        <li>Electrical conductivity depends on the number of electrons present in the conduction band</li>
+        <li>When electrons reach the conduction band → they become <span class="red-highlight">free electrons</span> → responsible for the flow of electric current</li>
+        <li><span class="orange-highlight">Forbidden energy gap (F.G)</span> → the gap between the valence band and the conduction band</li>
+    </ul>
+
+    <h2>B. Energy Band Diagram for Conductors, Insulators and Semiconductors</h2>
+    <ul class="bullet-list">
+        <li>Physical and chemical properties of an element are decided by the <span class="blue-highlight">valence orbital electrons</span></li>
+        <li>Only the valence band is considered for further studies → other low-level bands do not contribute significant changes in conducting properties</li>
+        <li>Conduction band electrons possess kinetic energy and act as <span class="orange-highlight">charge carriers</span> within the crystal</li>
+        <li>Classification is based on the energy gap between the valence band and conduction band:
+            <ul class="compact-list" style="margin-top: 8px;">
+                <li><span class="blue-highlight">Insulator:</span> Full valence band, empty conduction band, large energy gap (\(> 3 \text{ eV}\))</li>
+                <li><span class="orange-highlight">Semiconductor:</span> Almost full valence band, almost empty conduction band, small energy gap (\(< 3 \text{ eV}\))</li>
+                <li><span class="red-highlight">Conductor:</span> Valence band and conduction band overlap → almost full conduction band, no forbidden gap</li>
+            </ul>
+        </li>
+    </ul>
+
+    <div class="image-figure">
+        <img src="energy_band_diagrams.png" alt="Energy band diagrams for an insulator, semiconductor, and conductor" onerror="this.style.display='none'; this.nextElementSibling.style.display='inline-block';">
+        <div class="image-caption">Figure 6.11: Band gap sizes of Insulator, semiconductor and conductor.</div>
+        <div class="image-placeholder-note" style="display:none;">[energy_band_diagrams.png]</div>
+    </div>
+</div>
+
+
+
+
+
+
+
+
+
+
+<div class="slide">
+    <div class="slide-footer">© All Rights Reserved | Qeleme Exams App</div>
+    
+    <div class="slide-title">6.8 Insulators, Conductors and Semiconductors</div>
+    <div class="subhead">Band Gaps, Types, and Characteristics</div>
+
+    <h2>Conductors</h2>
+    <ul class="bullet-list">
+        <li>Materials with high conductivities ranging between \(10^4\) and \(10^7 \Omega^{-1}\text{m}^{-1}\) (metals) → good conductors</li>
+        <li>Lowest level of the conduction band is lower than the highest level of the valence band → they <span class="blue-highlight">overlap</span></li>
+        <li>Electrons in the valence band migrate easily into the conduction band at room temperature → many free electrons available</li>
+        <li><span class="orange-highlight">Examples:</span> Copper, Aluminum, Silver, Gold, All metals</li>
+    </ul>
+    <div class="callout">
+        <strong>Characteristics of Conductors:</strong>
+        <ul class="compact-list" style="margin-top: 8px;">
+            <li>Conduction band and valence band overlap or gap is very small → forbidden energy gap is <span class="red-highlight">\(E_g = 0\)</span></li>
+            <li>There are free electrons in the conduction band</li>
+            <li>Due to increase in temperature, conductance <span class="red-highlight">decreases</span></li>
+            <li>No effect of the addition of impurities on the conductivity</li>
+            <li>Conductivity range is \(10^5\) to \(10^7 \Omega^{-1}\text{m}^{-1}\)</li>
+        </ul>
+    </div>
+
+    <h2>Insulators</h2>
+    <ul class="bullet-list">
+        <li>Materials with very low conductivities ranging between \(10^{-20}\) and \(10^{-10} \Omega^{-1}\text{m}^{-1}\)</li>
+        <li>Conduction band and valence band are widely spaced → forbidden energy gap is large (greater than 3eV)</li>
+        <li>At high temperatures, some electrons gain external energy to cross the gap → creating vacancies (holes) in the valence band</li>
+        <li><span class="orange-highlight">Examples:</span> Glass, wood, paper, plastic, mica</li>
+    </ul>
+    <div class="callout">
+        <strong>Characteristics of Insulators:</strong>
+        <ul class="compact-list" style="margin-top: 8px;">
+            <li>Conduction band and valence band are widely separated</li>
+            <li>There are no free electrons in the conduction band</li>
+            <li>Energy gap is more than 3eV (e.g., diamond has a forbidden gap of 6eV)</li>
+            <li>No effect of temperature on conductivity</li>
+            <li>No effect of the addition of impurities on conductivity</li>
+            <li>Conductivity range is \(10^{-20}\) to \(10^{-10} \Omega^{-1}\text{m}^{-1}\)</li>
+        </ul>
+    </div>
+
+    <h2>Semiconductors</h2>
+    <ul class="bullet-list">
+        <li>Materials with conductivities in the intermediate range from \(10^4\) to \(10^0 \Omega^{-1}\text{m}^{-1}\)</li>
+        <li>Forbidden energy gap is less than 3eV (for Silicon → 1.1 eV)</li>
+        <li>At absolute zero → no electrons are available for conduction</li>
+        <li>As temperature increases → electrons gain energy to cross the gap, creating electron-hole pairs</li>
+        <li>Silicon and germanium are used as base materials for making electronic components (diodes, transistors)</li>
+    </ul>
+    <div class="callout">
+        <strong>Characteristics of Semiconductors:</strong>
+        <ul class="compact-list" style="margin-top: 8px;">
+            <li>Conduction band and valence band are very close to each other (gap is 1.1eV for Silicon)</li>
+            <li>Electrons of the valence band can easily be excited to the conduction band</li>
+            <li>Due to increase in temperature, conductance <span class="blue-highlight">increases</span></li>
+            <li>There is an effect of the addition of impurities on conductivity</li>
+            <li>Conductivity range from \(10^4\) to \(10^0 \Omega^{-1}\text{m}^{-1}\)</li>
+        </ul>
+    </div>
+
+    <h2>1. Intrinsic Semiconductors</h2>
+    <ul class="bullet-list">
+        <li>Pure form of semiconductors (e.g., crystal formed by silicon atoms alone)</li>
+        <li>Silicon atoms share an electron with neighboring atoms → covalent bond</li>
+        <li>At room temperature, thermal energy breaks some covalent bonds → electrons pumped from valence band to conduction band</li>
+        <li>Absence of an electron in the bond creates a vacancy called a <span class="red-highlight">hole</span></li>
+        <li>Electron and hole pair is created → both wander in random directions (intrinsic carriers)</li>
+        <li>The hole acts as a positive charge</li>
+    </ul>
+
+    <div class="image-figure">
+        <img src="figure_6_12_intrinsic_semiconductor.png" alt="Silicon in covalent bond and Band gap in pure semiconductor" onerror="this.style.display='none'; this.nextElementSibling.style.display='inline-block';">
+        <div class="image-caption">Figure 6.12: (a) Silicon in covalent bond and (b) Band gap in pure semiconductor</div>
+        <div class="image-placeholder-note" style="display:none;">[figure_6_12_intrinsic_semiconductor.png]</div>
+    </div>
+
+    <h2>Extrinsic Semiconductor</h2>
+    <ul class="bullet-list">
+        <li>Pure semiconductors have very few free electrons and holes → conductivity is too small for practical device making</li>
+        <li><span class="blue-highlight">Doping</span> → process of adding selected impurities in a very small ratio (1:10^6) to improve conductivity</li>
+        <li>Impurity added semiconductors are named extrinsic → classified as <span class="orange-highlight">N-type</span> and <span class="orange-highlight">P-type</span> based on the impurity atoms</li>
+    </ul>
+
+    <h2>N-type Semiconductor</h2>
+    <ul class="bullet-list">
+        <li>Pentavalent elements (Antimony Sb, Arsenic As) added to pure silicon crystals</li>
+        <li>Impurity atoms replace some silicon atoms → Arsenic shares 4 electrons with neighbors and releases its 5th electron</li>
+        <li>Pentavalent elements are called <span class="blue-highlight">donor impurities</span> (they donate electrons without creating holes)</li>
+        <li>Majority charge carriers → <span class="red-highlight">electrons</span> (carry negative charge)</li>
+        <li>Minority charge carriers → holes (order of \(10^8\) at 300 K)</li>
+        <li>Fermi level lies nearer to the conduction band</li>
+    </ul>
+
+    <div class="image-figure">
+        <img src="figure_6_13_n_type.png" alt="Doped Arsenic atom in covalent bonding with Silicon atoms to form N type semiconductor" onerror="this.style.display='none'; this.nextElementSibling.style.display='inline-block';">
+        <div class="image-caption">Figure 6.13: Doped Arsenic atom in covalent bonding with Silicon atoms to form N type semiconductor.</div>
+        <div class="image-placeholder-note" style="display:none;">[figure_6_13_n_type.png]</div>
+    </div>
+
+    <h2>P-type Semiconductor</h2>
+    <ul class="bullet-list">
+        <li>Trivalent elements (Indium, Aluminum, Boron) added to pure silicon</li>
+        <li>Impurity atoms replace silicon atoms and establish covalent bonds with neighboring atoms</li>
+        <li>Trivalent element has 3 electrons → one covalent bond is not completed → creates an absence of electron (hole)</li>
+        <li>Called <span class="blue-highlight">acceptor impurities</span> (Indium accepts an electron)</li>
+        <li>Majority charge carriers → <span class="red-highlight">holes</span> (behave like positive charge carriers)</li>
+        <li>Minority charge carriers → electrons</li>
+        <li>Fermi level lies nearer to the valence band</li>
+    </ul>
+
+    <div class="image-figure">
+        <img src="figure_6_14_p_type.png" alt="Doped Aluminum atom in covalent bonding with Silicon atoms to produce P-type semiconductor" onerror="this.style.display='none'; this.nextElementSibling.style.display='inline-block';">
+        <div class="image-caption">Figure 6.14: Doped Aluminum atom in covalent bonding with Silicon atoms to produce P-type semiconductor</div>
+        <div class="image-placeholder-note" style="display:none;">[figure_6_14_p_type.png]</div>
+    </div>
+</div>
+
+
+
+
+
+
+
+
+
+
+<div class="slide">
+    <div class="slide-footer">© All Rights Reserved | Qeleme Exams App</div>
+    
+    <div class="slide-title">6.9 Diodes</div>
+    <div class="subhead">P-N Junctions, Biasing, and Rectification</div>
+
+    <ul class="bullet-list">
+        <li><span class="blue-highlight">Semiconductor diode</span> → fundamental two terminal electronic device (similar to a resistor)</li>
+        <li>V-I characteristic is <span class="orange-highlight">nonlinear</span> and depends on operating condition</li>
+        <li>Acts as a <span class="red-highlight">switch</span> → allows current to pass in one direction</li>
+    </ul>
+
+    <div class="image-figure">
+        <img src="diode_symbol.png" alt="Diode and its schematic symbol" onerror="this.style.display='none'; this.nextElementSibling.style.display='inline-block';">
+        <div class="image-caption">Figure 6.15: Diode and its schematic symbol.</div>
+        <div class="image-placeholder-note" style="display:none;">[diode_symbol.png]</div>
+    </div>
+
+    <h2>P-N Junction Diode</h2>
+    <ul class="bullet-list">
+        <li>Formed when a piece of intrinsic semiconductor is doped with pentavalent (N-type) impurities on one side and trivalent (P-type) impurities on the other</li>
+        <li><span class="blue-highlight">P region</span> → majority holes</li>
+        <li><span class="blue-highlight">N region</span> → majority electrons</li>
+    </ul>
+
+    <h3>Potential Barrier and Depletion Region</h3>
+    <ul class="bullet-list">
+        <li>Free electrons and holes migrate across the junction (diffusion) and recombine near the junction</li>
+        <li>Creates a narrow region with no mobile charges → <span class="red-highlight">depletion region</span> (width \(10^{-6}\) to \(10^{-7}\) cm)</li>
+        <li>Atoms on left become negative ions, right become positive ions → creates internal potential difference (<span class="orange-highlight">potential barrier</span>)</li>
+        <li>Potential barrier: Germanium = \(0.3 \text{ V}\), Silicon = \(0.7 \text{ V}\)</li>
+        <li>Arrowhead → represents holes current flow direction (conventional current)</li>
+    </ul>
+
+    <h2>Biasing of P-N Junction Diode</h2>
+    <ul class="bullet-list">
+        <li>Applying a suitable d.c. voltage to a diode is known as <span class="blue-highlight">biasing</span></li>
+    </ul>
+
+    <h3>1. Forward Biasing</h3>
+    <ul class="bullet-list">
+        <li>Positive terminal of battery connected to P-type, negative terminal to N-type</li>
+        <li>Holes and electrons move towards the junction → depletion layer decreases and disappears (potential barrier disappears)</li>
+        <li>Current flows (flow of electrons) → diode conducts electricity</li>
+        <li>Current is of the order of <span class="orange-highlight">milli-ampere (mA)</span></li>
+    </ul>
+
+    <div class="image-figure">
+        <img src="forward_bias.png" alt="Diodes in forward bias" onerror="this.style.display='none'; this.nextElementSibling.style.display='inline-block';">
+        <div class="image-caption">Figure 6.16: Diodes in forward bias</div>
+        <div class="image-placeholder-note" style="display:none;">[forward_bias.png]</div>
+    </div>
+
+    <h3>2. Reverse Biasing</h3>
+    <ul class="bullet-list">
+        <li>Negative terminal to P-type, positive terminal to N-type</li>
+        <li>Holes and electrons move away from the junction → width of depletion layer increases</li>
+        <li>No current flow, but a very feeble current due to minority charge carriers (order of <span class="orange-highlight">micro-ampere (\(\mu\)A)</span>)</li>
+        <li>Diode acts as a switch → "ON" in forward biased state, "OFF" in reverse biased state</li>
+        <li>Application → protects devices if batteries are inserted backward</li>
+    </ul>
+
+    <div class="image-figure">
+        <img src="reverse_bias.png" alt="Diode in reverse bias" onerror="this.style.display='none'; this.nextElementSibling.style.display='inline-block';">
+        <div class="image-caption">Figure 6.7: Diode in reverse bias</div>
+        <div class="image-placeholder-note" style="display:none;">[reverse_bias.png]</div>
+    </div>
+
+    <h2>P-N Junction Diode Rectification</h2>
+    <ul class="bullet-list">
+        <li><span class="blue-highlight">Rectification</span> → process in which an A.C. voltage is converted into unidirectional D.C. voltage</li>
+        <li>Device used for conversion → <span class="orange-highlight">rectifier</span></li>
+        <li>Principle → junction diode offers low resistance for input signal when forward biased, and high resistance when reverse biased</li>
+    </ul>
+
+    <h3>Half-wave Rectification</h3>
+    <ul class="bullet-list">
+        <li>Simplest rectifier circuit using a single diode</li>
+        <li>During positive half cycle → diode is forward biased → A.C. input passes</li>
+        <li>During negative half cycle → diode is reverse biased → A.C. input blocked</li>
+    </ul>
+
+    <div class="image-figure">
+        <img src="half_wave_rectifier.png" alt="Half wave rectifier circuit" onerror="this.style.display='none'; this.nextElementSibling.style.display='inline-block';">
+        <div class="image-caption">Figure 6.18: Half wave rectifier circuit.</div>
+        <div class="image-placeholder-note" style="display:none;">[half_wave_rectifier.png]</div>
+    </div>
+
+    <h3>The Full Wave Rectifier Circuit</h3>
+    <ul class="bullet-list">
+        <li>Uses both half-cycles of the sine wave → built around a <span class="blue-highlight">four-diode bridge</span></li>
+        <li>Regardless of input polarity, current flows in the same direction through the load</li>
+        <li>Current flows through two diodes in series for both polarities → two diode drops of source voltage are lost (disadvantage for very low voltage supplies)</li>
+    </ul>
+
+    <div class="image-figure">
+        <img src="full_wave_rectifier.png" alt="Full wave rectifier circuit" onerror="this.style.display='none'; this.nextElementSibling.style.display='inline-block';">
+        <div class="image-caption">Figure 6.19: Full wave rectifier circuit.</div>
+        <div class="image-placeholder-note" style="display:none;">[full_wave_rectifier.png]</div>
+    </div>
+</div>
+
+
+
+
+
+
+
+
+
+<div class="slide">
+    <div class="slide-footer">© All Rights Reserved | Qeleme Exams App</div>
+    
+    <div class="slide-title">6.10 Transistors</div>
+    <div class="subhead">Solid State Devices and Amplification</div>
+
+    <ul class="bullet-list">
+        <li>A junction diode cannot amplify a signal → a <span class="blue-highlight">transistor</span> is used instead</li>
+        <li>Transistor → a three-sectioned semiconductor solid state device made of two P-N junction diodes placed back to back</li>
+        <li>Three sections:
+            <ul class="compact-list" style="margin-top: 8px;">
+                <li><span class="orange-highlight">Emitter (E)</span> → heavily doped (supplies majority carriers)</li>
+                <li><span class="orange-highlight">Base (B)</span> → lightly doped</li>
+                <li><span class="orange-highlight">Collector (C)</span></li>
+            </ul>
+        </li>
+        <li>Two types available → N-P-N and P-N-P</li>
+        <li>For proper working → input junction is forward biased, output junction is reverse biased</li>
+    </ul>
+
+    <div class="image-figure">
+        <img src="transistor_types.png" alt="The two types of transistors, NPN and PNP" onerror="this.style.display='none'; this.nextElementSibling.style.display='inline-block';">
+        <div class="image-caption">Figure 6.22: The two types of transistors, NPN and PNP.</div>
+        <div class="image-placeholder-note" style="display:none;">[transistor_types.png]</div>
+    </div>
+
+    <h2>Symbols and Configurations</h2>
+    <ul class="bullet-list">
+        <li>In the symbolic representation → the arrow mark is placed on the <span class="blue-highlight">emitter</span> in the direction of conventional current flow (P to N)</li>
+        <li>Three ways to connect a transistor in an electronic circuit (the "common" term denotes the lead common to both input and output):
+            <ul class="compact-list" style="margin-top: 8px;">
+                <li>Common base (CB)</li>
+                <li><span class="blue-highlight">Common emitter (CE)</span></li>
+                <li>Common collector (CC)</li>
+            </ul>
+        </li>
+    </ul>
+
+    <div class="image-figure">
+        <img src="transistor_symbols.png" alt="Symbols for PNP and NPN transistors" onerror="this.style.display='none'; this.nextElementSibling.style.display='inline-block';">
+        <div class="image-caption">Figure 6.23: Symbols for PNP and NPN transistors.</div>
+        <div class="image-placeholder-note" style="display:none;">[transistor_symbols.png]</div>
+    </div>
+
+    <h2>Transistor Amplifier: Common Emitter Configuration (NPN)</h2>
+    <ul class="bullet-list">
+        <li><span class="blue-highlight">Amplifier</span> → electronic device used to magnify the amplitude of weak signals</li>
+        <li>Input AC signal \(V_i\) is applied between base and emitter → potential \(V_{BE}\)</li>
+        <li>Output amplified signal \(V_0\) is obtained between collector and emitter through load resistance \(R_L\)</li>
+        <li>Collector current \(I_C\) increases with base current \(I_B\) at constant \(V_{CE}\)</li>
+    </ul>
+
+    <div class="math-block">
+        <strong>Current Gain (\(\beta\)):</strong><br>
+        \[
+ \beta = \frac{\Delta I_C}{\Delta I_B} 
+\]
+        <br>
+        <strong>Output Voltage:</strong><br>
+        \[
+ V_0 = V_{CE} - I_C R_L 
+\]
+        <span class="orange-highlight">Note:</span> The input signal and output voltage are out of phase differing by \(180^\circ\).
+    </div>
+
+    <div class="image-figure">
+        <img src="npn_amplifier.png" alt="NPN transistor as an amplifier" onerror="this.style.display='none'; this.nextElementSibling.style.display='inline-block';">
+        <div class="image-caption">Figure 6.25: NPN transistor as an amplifier</div>
+        <div class="image-placeholder-note" style="display:none;">[npn_amplifier.png]</div>
+    </div>
+
+    <div class="math-block">
+        <strong>A.C. Power Gain:</strong><br>
+        It is the ratio of the change in output power to the change in input power.<br>
+        \[
+ \text{A.C. power gain} = \frac{\text{Change in output power}}{\text{Change in input power}} = \left(\frac{\Delta I_C}{\Delta I_B}\right)^2 \frac{R_{out}}{R_{in}} 
+\]
+    </div>
+
+    <h2>Examples</h2>
+    <div class="callout">
+        <strong>Question 1:</strong> In a common base connection, \(I_E = 1\text{ mA}\), \(I_C = 0.95\text{ mA}\). Calculate the value of \(I_B\).
+    </div>
+    <div class="math-block">
+        <strong>Solution:</strong><br>
+        Using the relation, \(I_E = I_C + I_B\)<br>
+        \[
+ 1 = I_B + 0.95 
+\]
+        \[
+ I_B = 1 - 0.95 = 0.05 \text{ mA} 
+\]
+    </div>
+
+    <div class="callout">
+        <strong>Question 2:</strong> Calculate \(I_E\) in a transistor for which \(\beta = 50\) and \(I_B = 20\text{ }\mu\text{A}\).
+    </div>
+    <div class="math-block">
+        <strong>Solution:</strong><br>
+        Here \(\beta = 50\), \(I_B = 0.02\text{ mA}\)<br>
+        \[
+ \beta = \frac{I_C}{I_B} 
+\]
+        \[
+ \therefore I_C = \beta I_B = 50 \times 0.02 = 1 \text{ mA} 
+\]
+        \[
+ I_E = I_C + I_B = 1 + 0.02 = 1.02 \text{ mA} 
+\]
+    </div>
+
+    <h2>Advantages of Common Emitter Configuration</h2>
+    <ul class="bullet-list">
+        <li>High input impedance</li>
+        <li>Low output resistance</li>
+        <li>Moderate current gain</li>
+        <li>High voltage gain</li>
+        <li>High power gain</li>
+        <li>Phase reversal (output signal is \(180^\circ\) out of phase with input signal)</li>
+    </ul>
+</div>
+
+
+
+
+
+
+
+
+
+<div class="slide">
+    <div class="slide-footer">© All Rights Reserved | Qeleme Exams App</div>
+    
+    <div class="slide-title">Logic Gates</div>
+    
+    <ul class="bullet-list">
+        <li><span class="blue-highlight">Logic Gate</span> → electronic circuit with one or more inputs but only one output, establishing a logical relationship</li>
+        <li>Three basic types → OR-gate, AND-gate, and NOT-gate</li>
+        <li>Inputs can only have two values:
+            <ul class="compact-list" style="margin-top: 8px;">
+                <li><span class="orange-highlight">Low</span> → 0 (near 0 V)</li>
+                <li><span class="orange-highlight">High</span> → 1 (close to supply voltage, typically 5-6 V)</li>
+            </ul>
+        </li>
+        <li><span class="blue-highlight">Truth table</span> → indicates the output for all possible inputs</li>
+    </ul>
+
+    <h2>Common Logic Gates and Their Functions</h2>
+    <ul class="bullet-list">
+        <li><span class="blue-highlight">AND gate</span> → output is <span class="red-highlight">high only when both</span> inputs are high; otherwise, output is low. Written as \(A \cdot B\)</li>
+        <li><span class="blue-highlight">NAND (NOT AND) gate</span> → logical output of an AND gate is reversed (indicated by a small circle at the output). Output is <span class="red-highlight">low when both</span> inputs are high. Written as \(\overline{A \cdot B}\)</li>
+        <li><span class="blue-highlight">OR gate</span> → output is <span class="orange-highlight">high if either or both</span> inputs are high. Written as \(A + B\)</li>
+        <li><span class="blue-highlight">NOR (NOT OR) gate</span> → logical output of an OR gate is reversed. Written as \(\overline{A + B}\)</li>
+        <li><span class="blue-highlight">NOT gate</span> → called an <span class="red-highlight">inverter</span> since the output is always the logical opposite of the input. Written as \(\overline{A}\)</li>
+    </ul>
+
+    <div class="image-figure">
+        <img src="logic_gate_symbols.png" alt="Symbols and truth tables for AND, NAND, OR, NOR, and NOT gates" onerror="this.style.display='none'; this.nextElementSibling.style.display='inline-block';">
+        <div class="image-caption">Figure 6.26: Symbols for different type of logic gates</div>
+        <div class="image-placeholder-note" style="display:none;">[logic_gate_symbols.png]</div>
+    </div>
+</div>
+<script>
+    document.addEventListener("DOMContentLoaded", function() {
+        if (typeof renderMathInElement !== 'undefined') {
+            renderMathInElement(document.body, {
+                delimiters: [
+                    {left: '$$', right: '$$', display: true},
+                    {left: '$', right: '$', display: false},
+                    {left: '\\(', right: '\\)', display: false},
+                    {left: '\\[', right: '\\]', display: true}
+                ],
+                throwOnError: false
+            });
+        }
+    });
+</script>
+</body>
+</html>
